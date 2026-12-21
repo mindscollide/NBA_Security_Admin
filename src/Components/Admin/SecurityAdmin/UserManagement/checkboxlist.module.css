@@ -1,0 +1,26 @@
+.parentCheckBox{
+    color: #025f5c !important;
+    font-weight: 600px !important;
+}
+
+.childCheckBox{
+    margin-top: 10px !important;
+}
+
+.checkBoxWidth{
+    width: 100% !important;
+    padding: 10px !important;
+}
+
+.boxCheck{
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.widthCheckBox{
+    width: 100% !important;
+}
+
+.marTop{
+    margin-top: 20px !important;
+}

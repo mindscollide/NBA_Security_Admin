@@ -1,0 +1,8 @@
+.boxStart{
+    display: flex !important;
+    align-items: center !important;
+}
+
+.textWidth{
+    width: 25% !important;
+}

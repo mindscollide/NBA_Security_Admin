@@ -1,0 +1,39 @@
+.Onlycursor{
+    cursor: pointer !important;
+}
+
+.userTop{
+    margin-top: 1% !important;
+  }
+
+.Boxdisp{
+    display: flex !important;
+    justify-content: center !important;
+    padding: 40px !important;
+}
+
+.Boxdisplayyy{
+    display: flex !important;
+    justify-content: center !important;
+    padding: 10px !important;
+}
+
+.mt{
+    margin-top: 10px !important;
+}
+
+.aesterick{
+    color: red !important;
+}
+
+.selectTop{
+    margin-top: 14px !important;
+}
+
+.selectPadding{
+    padding-top: 20px !important;
+}
+
+.BoxTop{
+    margin-top: 25px !important;
+}

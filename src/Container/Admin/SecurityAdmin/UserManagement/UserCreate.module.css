@@ -1,0 +1,51 @@
+/* Edit USER */
+
+.boxdisplay {
+  display: flex;
+}
+
+.boxWidth {
+  width: 100px !important;
+}
+
+.tableMarign {
+  margin-top: 10% !important;
+}
+
+.addbox {
+  display: flex !important;
+  justify-content: center !important;
+  padding: 40px !important;
+}
+
+.editbox {
+  display: flex !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  padding: 40px !important;
+}
+
+.editboxMarin{
+    margin-top: 3% !important;
+}
+
+.editboxMarinTop{
+    margin-top: 7% !important;
+}
+
+.marginover{
+    margin: 0 5px 0 5px !important;
+}
+
+.colorrss{
+    color: #ce0000 !important;
+}
+
+.Onlycursor{
+  cursor: pointer !important;
+}
+
+.color{
+  color: #b27706 !important;
+}
+
