@@ -7,6 +7,12 @@ import customParseFormat from "dayjs/plugin/customParseFormat";
 import "antd/dist/reset.css";
 import "./index.css";
 import App from "./App";
+// Open Sans served from node_modules (no external font CDN); weights used by the app (as in NBA_MAIN)
+import "@fontsource/open-sans/400.css";
+import "@fontsource/open-sans/500.css";
+import "@fontsource/open-sans/600.css";
+import "@fontsource/open-sans/700.css";
+// NBA_MAIN moved to BrowserRouter; this app keeps HashRouter (its URLs stay #/...)
 import { HashRouter as Router } from "react-router";
 import  {Provider}  from "react-redux";
 import store from "./store/store";

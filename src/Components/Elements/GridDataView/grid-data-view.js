@@ -1,7 +1,6 @@
 import React from "react";
 import { Typography, Row, Col } from "antd";
 import MaxWidthContainer from "../MaxWidthContainer/max-width-container";
-import styles from "./grid.module.css";
 
 const GridDataView = () => {
   const { Title, Text } = Typography;
@@ -20,10 +19,14 @@ const GridDataView = () => {
       <Row>
         {data.map((item, index) => {
           return (
-            <Col xl={12} lg={12} sm={12}>
+            <Col lg={12} md={12} sm={12}>
               <Title
                 level={5}
-                className={styles["gridData"]}
+                style={{
+                  fontWeight: "bold",
+                  color: "#035F5C",
+                  fontSize: "16px",
+                }}
               >
                 {item.heading}
               </Title>

@@ -1,68 +1,67 @@
 import React, { useEffect } from "react";
-import { Layout, Typography, Tooltip, Badge } from "antd";
+import { Layout, Typography, Tooltip, Badge, Dropdown } from "antd";
 import { BellOutlined } from "@ant-design/icons";
 import UserImage from "../../../assets/images/user.png";
-import Logo from "../../../assets/images/logo.png";
 import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "../../../store/actions/auth-actions";
-import "./header.css";
-import { useNavigate } from "react-router";
-import Helper from "../../../Common/Functions/history_logout";
-import { disableGoBack } from "../../../store/actions/ui-actions";
 import {
   newRequestList,
   newRequestListCount,
 } from "../../../store/actions/request-actions";
+import Helper from "../../../Common/Functions/history_logout";
+import "./header.css";
+import { useNavigate } from "react-router";
+import { disableGoBack } from "../../../store/actions/ui-actions";
 import { makeTabAvtive } from "../../../store/actions/ui-actions";
-
 const Header = ({ Notification, title, UserDetails }) => {
   const navigate = useNavigate();
-  const state = useSelector((state) => state);
   const dispatch = useDispatch();
-  const { wofApprovals, requestReducer, ui } = state;
+  const requestReducer = useSelector((state) => state.requestReducer);
+  const ui = useSelector((state) => state.ui);
   const { Title } = Typography;
   const { Header } = Layout;
   const Details = JSON.parse(localStorage.getItem("UserDetails"));
-  const role = parseInt(JSON.parse(localStorage.getItem("role")));
-  const handleClick = (event) => {
-    navigate("/NBASecurityAdmin/Admin/CreateEditRoles");
-    localStorage.setItem("parent", "sub1");
-    localStorage.setItem("child", "2");
-    dispatch(makeTabAvtive());
-    dispatch(newRequestList(Details.userID));
-  };
+  // Bell dropdown (Security Admin): users the System Admin approved, waiting
+  // to be created (or rejected) on Create User.
+  const notificationItems = [
+    {
+      key: "requests",
+      label: (
+        <span>
+          <i className="icon-chevron-right color-black icon-s mr-2"></i>
+          {requestReducer.userRequestCount} New User Requests
+        </span>
+      ),
+      onClick: () => {
+        // keep the sidebar's Create User item highlighted
+        localStorage.setItem("parent", "sub1");
+        localStorage.setItem("child", "2");
+        dispatch(newRequestList(Details.userID));
+        dispatch(makeTabAvtive());
+        navigate("/NBASecurityAdmin/Admin/CreateEditRoles");
+      },
+    },
+  ];
   Helper.navigate = navigate;
   useEffect(() => {
     Helper.navigate = navigate;
   }, []);
-  // The WOF getApprovalCount call that was here (FindApprovalCount, not on the
-  // NBA backend) is removed, as in NBA_MAIN.
-
   useEffect(() => {
     // define increment counter part
     const tabsOpen = localStorage.getItem("tabsOpen");
-    console.log("tabsOpen", tabsOpen);
     if (tabsOpen == null) {
       localStorage.setItem("tabsOpen", 1);
     } else {
       localStorage.setItem("tabsOpen", parseInt(tabsOpen) + parseInt(1));
     }
 
-    // define decrement counter part
-    window.onunload = function (e) {
-      const newTabCount = localStorage.getItem("tabsOpen");
-      if (newTabCount !== null) {
-        localStorage.setItem("tabsOpen", newTabCount - 1);
-      }
-    };
+    // the decrement counter part is the "pagehide" listener in index.html
     if (performance.navigation.type == performance.navigation.TYPE_RELOAD) {
       window.localStorage.isMySessionActive = "false";
     } else {
       const newTabCount2 = localStorage.getItem("tabsOpen");
       let value = localStorage.getItem("isMySessionActive");
-      console.log("ali12345", value == "true", 3);
-      if (value == "true" && value != undefined) {
-        console.log("ali12345", value == "true", 3);
+      if (value == "true") {
         if (newTabCount2 - 1 == 0) {
           dispatch(signOut(navigate));
           window.localStorage.isMySessionActive = "false";
@@ -72,7 +71,7 @@ const Header = ({ Notification, title, UserDetails }) => {
       }
     }
   }, []);
-
+  // call user request list and user list count on refresh on reloaded
   useEffect(() => {
     if (performance.navigation.type == performance.navigation.TYPE_RELOAD) {
       let UserDetails = JSON.parse(localStorage.getItem("UserDetails"));
@@ -83,12 +82,7 @@ const Header = ({ Notification, title, UserDetails }) => {
   }, []);
   return (
     <Header className="header">
-      {/* logo */}
       <div className="inner-container">
-        <div className="logo-container">
-          <img src={Logo} alt="logo" />
-        </div>
-        {/* middle text */}
         <div className="heading-main-container">
           <Title level={3} className="heading-main">
             {title}
@@ -99,55 +93,45 @@ const Header = ({ Notification, title, UserDetails }) => {
           <Tooltip placement="bottom" title="Back">
             <div className="logout-icon-section">
               <div
+                className="header-icon-card"
                 onClick={() => {
                   window.history.back();
                   dispatch(disableGoBack());
                 }}
               >
-                <div className="logout-icon">
-                  <i className="icon-arrow-left icon-size-one "></i>
-                </div>
+                <i className="icon-arrow-left icon-size-one "></i>
               </div>
             </div>
           </Tooltip>
         )}
         {/* its notification icon */}
-        {/* {Notification !== null && Notification === true ? ( */}
-        {/* <Tooltip placement="bottom" title="Notification">
-          <div className="notify">
-            <Badge
-              badgeContent={wofApprovals.ApprovalsCount}
-              // color="secondary"
-              overlap="circular"
-            >
-              <NotificationsNoneIcon fontSize="large" className="noti-icon icon-size-one"/>
-            </Badge>
-          </div>
-          </Tooltip> */}
-        {/* // ) : null} */}
         {Notification !== null && Notification === true ? (
           <Tooltip placement="bottom" title="Notification">
             <div className="notify">
-              <button
-                type="button"
-                className="notify-button"
-                onClick={handleClick}
+              <Dropdown
+                menu={{ items: notificationItems }}
+                trigger={["click"]}
+                placement="bottomRight"
               >
-                {/* MUI Badge color="secondary" was #f50057 */}
-                <Badge count={requestReducer.userRequestCount} color="#f50057">
-                  <BellOutlined className="noti-icon" />
-                </Badge>
-              </button>
+                <span className="noti-icon">
+                  <Badge count={requestReducer.userRequestCount} offset={[-2, 8]}>
+                    <span className="header-icon-card">
+                      <BellOutlined />
+                    </span>
+                  </Badge>
+                </span>
+              </Dropdown>
             </div>
           </Tooltip>
         ) : null}
         {/* its logout button */}
         <Tooltip placement="bottom" title="Logout">
           <div className="logout-icon-section">
-            <div onClick={() => dispatch(signOut(navigate))}>
-              <div className="logout-icon">
-                <i className="icon-login icon-size-one "></i>
-              </div>
+            <div
+              className="header-icon-card"
+              onClick={() => dispatch(signOut(navigate))}
+            >
+              <i className="icon-login icon-size-one "></i>
             </div>
           </div>
         </Tooltip>

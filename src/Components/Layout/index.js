@@ -7,4 +7,4 @@ export {
     Footer,
     Sidebar,
     Main
-}
+}

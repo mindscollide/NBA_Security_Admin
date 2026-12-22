@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Select } from 'antd';
-import "./filter.module.css";
+import { Select } from 'antd'
+import "./filter.css";
 const { Option } = Select;
 
 const FilterBar = ({
@@ -13,9 +13,7 @@ const FilterBar = ({
     <>
      <Select
     onChange={(value) => change(value)} 
-    suffixIcon = { <i className="icon-list icon-size-one IconStyle" 
-    // style={Style.IconStyle}
-    ></i>}
+    suffixIcon = { <i className="icon-list icon-size-one Iconstyle" ></i>}
     // style={Style.FieldStyle}
     className="FieldStyle"
     placeholder={placeholder}
@@ -32,15 +30,5 @@ const FilterBar = ({
     </>
   );
 };
-
-// const Style = {
-//     IconStyle:{
-//         color:"white",
-//     },
-//     FieldStyle:{
-//         color:"white",
-//         width: 240,
-//     }
-// }
 
 export default FilterBar;

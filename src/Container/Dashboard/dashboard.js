@@ -6,7 +6,7 @@ import { UserSelection, } from "../../Routes/routingData";
 import { Loader } from "../../Components/Elements";
 import { useSelector ,useDispatch} from "react-redux";
 import {SomeThingWentWrongRemove} from '../../store/actions/ui-actions'
-import styles from "../Dashboard/dashboard.module.css";
+import { APP_NAME } from "../../Common/app-name";
 const Dashboard = () => {
   const state = useSelector((state) => state);
 
@@ -92,16 +92,13 @@ const Dashboard = () => {
   const [AppContent, setAppContent] = useState(UserSelection(token, role));
   return  (
     <>
-        <Layout>
+        <Layout style={Style.Shell}>
           <Header
-            title={"Non-Banking Assets & Debt Property Swap"}
+            title={APP_NAME}
             UserDetails={UserDetails}
             Notification ={AppContent.Notification}
           />
-          <Content 
-          // style={Style.MainContainer}
-          className={styles["MainContainer"]}
-          >
+          <Content>
             <Layout>
               <Sidebar Links={AppContent.SidebarData} ui={ui}/>
               <Main
@@ -118,12 +115,14 @@ const Dashboard = () => {
   
 };
 
-// const Style = {
-//   MainContainer: {
-//     position: "relative",
-//     marginTop: "30px",
-//     paddingLeft: `230px`,
-//   },
-// };
+const Style = {
+  // Header, Sidebar, Main and Footer are all fixed-positioned (see their own
+  // CSS), so this just pins the shell to exactly one viewport: the page never
+  // scrolls, only the main card does. (Same as NBA_MAIN.)
+  Shell: {
+    height: "100vh",
+    overflow: "hidden",
+  },
+};
 
 export default Dashboard;

@@ -1,26 +1,25 @@
 import React from "react";
 import { DatePicker, Space, Typography } from "antd";
 
-const ADate = ({ label, width, size, placeholder }) => {
+const ADate = ({ label,width,size,placeholder }) => {
   const { Text } = Typography;
+
 
   function onChange(date, dateString) {
     console.log(date, dateString);
   }
 
   return (
-    <div style={{ display: "flex", alignItems: "center" }}>
-      <Space size={12}>
-        <Text>{label}</Text>
-        <DatePicker
-          placeholder={placeholder}
-          onChange={onChange}
-          size={size}
-          // style={{ width: `${width}` }}
-          width={width}
-        />
-      </Space>
-    </div>
+ 
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <Space size={12}>
+          <Text>{label}</Text>
+          <DatePicker placeholder={placeholder}  onChange={onChange} size={size} width={width}
+          // style={{width:`${width}`}}
+          />
+        </Space>
+      </div>
+    
   );
 };
 

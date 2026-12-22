@@ -9,7 +9,7 @@ import {
   DateSendingFormat,
   removeDashesFromDate2,
 } from "../../../../Common/Functions/date-formatter";
-import {
+import {
   SelectBox,
   Button,
   Table,
@@ -218,7 +218,7 @@ const UserReports = () => {
             <Button
               text="Reset"
               icon={<Restore />}
-              applyClass="btnSecondarySolid"
+              applyClass="btnSecondarySolidReset"
               size="small"
               click={resetData}
             />
