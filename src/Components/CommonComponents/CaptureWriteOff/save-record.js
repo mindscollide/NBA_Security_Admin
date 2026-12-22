@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Grid, Badge, Box } from "@material-ui/core";
 import { Paper, TextField, SelectBox, Button,Notification } from "../../Elements";
 import { message, Typography } from "antd";
 import { useSelector, useDispatch } from "react-redux";
-import AddIcon from "@material-ui/icons/Add";
-import ClearOutlinedIcon from "@material-ui/icons/ClearOutlined";
-import { useHistory } from "react-router";
+import { PlusOutlined as AddIcon } from "@ant-design/icons";
+import { CloseOutlined as ClearOutlinedIcon } from "@ant-design/icons";
+import { useNavigate } from "react-router";
 import {
   directorTypeOptions,
 } from "../../../Common/SelectFieldOption/select-field-option";
@@ -14,6 +13,7 @@ import {GetBorrowerType} from "../../../store/actions/setup-forms-actions";
 
 import styles from "../../CommonComponents/CaptureWriteOff/SaveEdit.module.css";
 
+import { Row, Col } from "antd";
 const SaveRecord = ({
   setGoToSave,
   goToSave,
@@ -29,7 +29,7 @@ const SaveRecord = ({
   })
   const { Title } = Typography;
   const dispatch = useDispatch();
-  const history = useHistory();
+  const navigate = useNavigate();
   let UserDetails = JSON.parse(localStorage.getItem("UserDetails"));
   const [sectionIndex, setSectionIndex] = useState(null);
   const [saveValue, setsaveValue] = useState(null);
@@ -188,7 +188,7 @@ const SaveRecord = ({
         PreviousPageDetails.AdditionalDetails.AdvanceClassificationID = 1;
       }
       console.log(PreviousPageDetails)
-      dispatch(addWriteOff(PreviousPageDetails, history, setwofcode, setOpen));
+      dispatch(addWriteOff(PreviousPageDetails, navigate, setwofcode, setOpen));
     }
     else{
       setOpen({
@@ -284,8 +284,8 @@ const SaveRecord = ({
       <form onSubmit={SaveAll}>
         <Title level={2}>Sponsor / Owner Details</Title>
         <Paper padding="2">
-          <Grid container spacing={2}>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+          <Row gutter={[16, 16]}>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <TextField
                 label="Misys Customer Code"
                 disable
@@ -294,11 +294,11 @@ const SaveRecord = ({
                 textLength={300}
                 size="large"
               />
-            </Grid>
-            <Grid item lg={2} md={2} sm={12} xs={12}>
+            </Col>
+            <Col xl={4} lg={4} sm={24} xs={24}>
               <TextField label="WOF Code" disable value={WofCode} fullWidth />
-            </Grid>
-            <Grid item lg={2} md={2} sm={12} xs={12}>
+            </Col>
+            <Col xl={4} lg={4} sm={24} xs={24}>
               <TextField
                 label="Borrower NPL Code"
               
@@ -307,8 +307,8 @@ const SaveRecord = ({
                 textLength={7}
                 disable
               />
-            </Grid>
-            <Grid item lg={2} md={2} sm={12} xs={12}>
+            </Col>
+            <Col xl={4} lg={4} sm={24} xs={24}>
               <TextField
                 label="Borrower Name"
                 value={InformationSection.BorrowerName}
@@ -316,8 +316,8 @@ const SaveRecord = ({
                 textLength={300}
                 disable
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <TextField
                 label="Borrower Type"
                 value={InformationSection.BorrowerTypeID}
@@ -325,8 +325,8 @@ const SaveRecord = ({
                 textLength={300}
                 disable
               />
-            </Grid>
-          </Grid>
+            </Col>
+          </Row>
         </Paper>
 
         <div className={styles["marginTop"]} />
@@ -334,7 +334,7 @@ const SaveRecord = ({
           sponsorOwnerDetail.map((item, ind) => (
             <div key={ind}>
               <Paper padding="2">
-                <Box align="right">
+                <div align="right">
                   {ind > 0 && (
                     <i 
                     className={`${"icon-trash icon-size-one pdfRed"} ${"Onlycursor"}`}
@@ -343,9 +343,9 @@ const SaveRecord = ({
                       onClick={() => removeNewRecordHandler(ind)}
                     />
                   )}
-                </Box>
-                <Grid container spacing={2}>
-                  <Grid item lg={3} md={3} sm={12} xs={12}>
+                </div>
+                <Row gutter={[16, 16]}>
+                  <Col xl={6} lg={6} sm={24} xs={24}>
                     <SelectBox
                       size="large"
                       label="Director Type"
@@ -357,8 +357,8 @@ const SaveRecord = ({
                       focus={() => sectionIndexHandler(ind)}
                       required
                     />
-                  </Grid>
-                  <Grid item lg={3} md={3} sm={12} xs={12}>
+                  </Col>
+                  <Col xl={6} lg={6} sm={24} xs={24}>
                     <TextField
                       focus={() => sectionIndexHandler(ind)}
                       size="large"
@@ -370,8 +370,8 @@ const SaveRecord = ({
                       name="DirectorName"
                       required
                     />
-                  </Grid>
-                  <Grid item lg={3} md={3} sm={12} xs={12}>
+                  </Col>
+                  <Col xl={6} lg={6} sm={24} xs={24}>
                     <TextField
                       focus={() => sectionIndexHandler(ind)}
                       size="small"
@@ -386,8 +386,8 @@ const SaveRecord = ({
                       name="CNIC"
                       required
                     />
-                  </Grid>
-                  <Grid item lg={3} md={3} sm={12} xs={12}>
+                  </Col>
+                  <Col xl={6} lg={6} sm={24} xs={24}>
                     <TextField
                       focus={() => sectionIndexHandler(ind)}
                       size="small"
@@ -400,8 +400,8 @@ const SaveRecord = ({
                       value={item.FatherHusband}
                       name="FatherHusband"
                     />
-                  </Grid>
-                  <Grid item lg={12} md={12} sm={12} xs={12} align="center">
+                  </Col>
+                  <Col xl={24} lg={24} sm={24} xs={24} align="center">
                     <div className={styles["mariginTopp"]}/>
                     <TextField
                       focus={() => sectionIndexHandler(ind)}
@@ -414,15 +414,15 @@ const SaveRecord = ({
                       name="Address"
                       required
                     />
-                  </Grid>
-                </Grid>
+                  </Col>
+                </Row>
               </Paper>
 
               <div className={styles["marginBtm"]} />
             </div>
           ))}
         <div className={styles["marginaToppp"]} />
-        <Grid item md={12} lg={12} sm={12} align="center">
+        <Col lg={24} xl={24} sm={24} align="center">
           <Button
             text="Add Record"
             icon={<AddIcon />}
@@ -431,11 +431,11 @@ const SaveRecord = ({
             click={addNewRecordHandler}
             disableBtn={disable1}
           />
-        </Grid>
+        </Col>
 
         <div className={styles["marginaToppp"]} />
-        <Grid container spacing={2} justifyContent="center">
-          <Grid item lg={2} md={2} sm={12}>
+        <Row gutter={[16, 16]} justify="center">
+          <Col xl={4} lg={4} sm={24}>
             <Button
               text="Previous"
               icon={<i className="icon-arrow-left icon-size-one"></i>}
@@ -443,9 +443,9 @@ const SaveRecord = ({
               size="large"
               click={() => setGoToSave(!goToSave)}
             />
-          </Grid>
+          </Col>
 
-          <Grid item lg={2} md={2} sm={12}>
+          <Col xl={4} lg={4} sm={24}>
             <Button
               text="Save"
               type="submit"
@@ -454,9 +454,9 @@ const SaveRecord = ({
               size="large"
               click={() => setsaveValue(1)}
             />
-          </Grid>
+          </Col>
 
-          <Grid item lg={4} md={4} sm={12}>
+          <Col xl={8} lg={8} sm={24}>
             <Button
               text="Save & Send For Approval"
               type="submit"
@@ -465,8 +465,8 @@ const SaveRecord = ({
               size="large"
               click={() => setsaveValue(2)}
             />
-          </Grid>
-        </Grid>
+          </Col>
+        </Row>
       </form>
       <Notification
         setOpen={setError}

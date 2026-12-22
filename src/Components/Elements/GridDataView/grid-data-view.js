@@ -1,6 +1,6 @@
 import React from "react";
-import { Container, Grid } from "@material-ui/core";
-import { Typography } from "antd";
+import { Typography, Row, Col } from "antd";
+import MaxWidthContainer from "../MaxWidthContainer/max-width-container";
 import styles from "./grid.module.css";
 
 const GridDataView = () => {
@@ -16,11 +16,11 @@ const GridDataView = () => {
   ];
 
   return (
-    <Container maxWidth="lg">
-      <Grid container>
+    <MaxWidthContainer>
+      <Row>
         {data.map((item, index) => {
           return (
-            <Grid item lg={6} md={6} sm={6}>
+            <Col xl={12} lg={12} sm={12}>
               <Title
                 level={5}
                 className={styles["gridData"]}
@@ -28,11 +28,11 @@ const GridDataView = () => {
                 {item.heading}
               </Title>
               <Text>{item.text}</Text>
-            </Grid>
+            </Col>
           );
         })}
-      </Grid>
-    </Container>
+      </Row>
+    </MaxWidthContainer>
   );
 };
 

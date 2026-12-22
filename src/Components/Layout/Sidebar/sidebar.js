@@ -1,20 +1,20 @@
 import React, { useState, useEffect } from "react";
 import styles from "./sidebar.module.css";
 import { Layout, Menu } from "antd";
-import { Link, useRouteMatch } from "react-router-dom";
+import { Link } from "react-router";
 import { useSelector, useDispatch } from "react-redux";
 import { makeTabDisable } from "../../../store/actions/ui-actions";
 
 const Sidebar = ({ Links, ui }) => {
   // const state = useSelector((state) => state);
   // const { requestReducer, ui } = state;
-  const { SubMenu } = Menu;
   const { Sider } = Layout;
   const dispatch = useDispatch();
-  const route = useRouteMatch();
   const store = useSelector((state) => state);
   const { ListOFWriteOff } = store.writeOffCases;
-  const path = route.path;
+  // Sidebar renders inside Dashboard under App's "/NBASecurityAdmin/*" route,
+  // so the base path is fixed (this was useRouteMatch().path under react-router v5).
+  const path = "/NBASecurityAdmin";
   var parent, child;
   parent = localStorage.getItem("parent");
   child = localStorage.getItem("child");
@@ -64,7 +64,7 @@ const Sidebar = ({ Links, ui }) => {
             ? localStorage.getItem("parent")
             : "sub1",
         ]}
-        selectedKeys={ui.activeTab === true ? ["2"] : localStorage.getItem("child")}
+        selectedKeys={ui.activeTab === true ? ["2"] : [localStorage.getItem("child")]}
         onSelect={(e) => {
           if (e.key !== "2") {
             console.log("make tab disable");
@@ -76,35 +76,31 @@ const Sidebar = ({ Links, ui }) => {
         }}
         // style={{ height: "100%", border: "none!important" }}
         className={styles["siderHeight"]}
-      >
-        {Links.length > 0
-          ? Links.map((item, index) => {
-              return (
-                <SubMenu
-                  key={`sub${index + 1}`}
-                  icon={<i className={`${item.icon}`}></i>}
-                  title={`${item.menuName}`}
-                  className={styles.menuMainItem}
-                >
-                  {item
-                    ? item.subMenu.map((nestedItem, nestedIndex) => {
-                        return (
-                          <Menu.Item key={nestedItem.key}>
-                            <Link
-                              to={`${path}${nestedItem.link}`}
-                              className={styles.noLinkStyles}
-                            >
-                              {nestedItem.name}
-                            </Link>
-                          </Menu.Item>
-                        );
-                      })
-                    : null}
-                </SubMenu>
-              );
-            })
-          : null}
-      </Menu>
+        // antd v5+ menu items (was <SubMenu>/<Menu.Item> children)
+        items={
+          Links.length > 0
+            ? Links.map((item, index) => ({
+                key: `sub${index + 1}`,
+                icon: <i className={`${item.icon}`}></i>,
+                label: `${item.menuName}`,
+                className: styles.menuMainItem,
+                children: item
+                  ? item.subMenu.map((nestedItem) => ({
+                      key: String(nestedItem.key),
+                      label: (
+                        <Link
+                          to={`${path}${nestedItem.link}`}
+                          className={styles.noLinkStyles}
+                        >
+                          {nestedItem.name}
+                        </Link>
+                      ),
+                    }))
+                  : null,
+              }))
+            : []
+        }
+      />
     </Sider>
   );
 };

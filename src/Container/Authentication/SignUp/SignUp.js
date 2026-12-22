@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Container, Box, Grid, Fade } from "@material-ui/core";
 import styles from "./style.module.css";
 import { Input, Typography } from "antd";
 import { UserOutlined } from "@ant-design/icons";
 import { Button, InputWithBtn, Loader } from "../../../Components/Elements";
-import { useHistory, useRouteMatch, Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import ErrorBar from "./ErrorBar/error-bar";
 import TextField from "../../../Components/Elements/InputFields/TextField/text-field";
@@ -15,6 +13,8 @@ import {
   validEmailAddress,
 } from "../../../Common/Functions/validations";
 
+import { Row, Col } from "antd";
+import MaxWidthContainer from "../../../Components/Elements/MaxWidthContainer/max-width-container";
 // import ripple from "../../../assets/images/ripple"
 
 const SignUp = () => {
@@ -258,15 +258,20 @@ const SignUp = () => {
     },
   };
   return (
-    <Container maxWidth="lg">
-      <Box 
-      // display="flex" style={{ height: "100vh" }}
-      className={styles["Boxdisp"]}
+    <MaxWidthContainer>
+      <div
+        // display="flex" style={{ height: "100vh" }}
+        className={styles["Boxdisp"]}
       >
-        <Grid container spacing={5}>
-          <Grid item lg={6} md={6} sm={12}></Grid>
-          <Grid item lg={6} md={6} sm={12} align="right">
-            <Box className={styles.loginBody}>
+        <Row
+          className="mui-spacing-5"
+          gutter={[40, 0]}
+          // MUI's Grid container was 100% + spacing wide inside this flex box
+          style={{ width: "calc(100% + 40px)" }}
+        >
+          <Col xl={12} lg={12} sm={24}></Col>
+          <Col xl={12} lg={12} sm={24} align="right">
+            <div className={styles.loginBody}>
               <Title
                 level={3}
                 // style={{ color: "white", textAlign: "center", marginTop: 10 }}
@@ -338,8 +343,8 @@ const SignUp = () => {
               {/* second step component  */}
               {!credentials.emailAddress.isError &&
               !credentials.password.isError ? (
-                <Grid container align="left" spacing={5}>
-                  <Grid item md={6} lg={6}>
+                <Row className="mui-spacing-5" gutter={[40, 0]} align="left">
+                  <Col lg={12} xl={12}>
                     <label className={styles.lable}>Email</label>
                     <TextField
                       size="small"
@@ -348,8 +353,8 @@ const SignUp = () => {
                       value={bio.email.content}
                     />
                     {/* <ErrorBar errorText="" /> */}
-                  </Grid>
-                  <Grid item md={6} lg={6}>
+                  </Col>
+                  <Col lg={12} xl={12}>
                     <label className={styles.lable}>Username</label>
                     <TextField
                       size="small"
@@ -358,11 +363,11 @@ const SignUp = () => {
                       value={bio.userName.content}
                     />
                     {/* <ErrorBar errorText="" /> */}
-                  </Grid>
+                  </Col>
 
                   <div className={styles["martp"]} />
 
-                  <Grid item md={6} lg={6}>
+                  <Col lg={12} xl={12}>
                     <label className={styles.lable}>First Name</label>
                     <TextField
                       size="small"
@@ -375,8 +380,8 @@ const SignUp = () => {
                     {bio.firstName.isError && (
                       <ErrorBar errorText={bio.firstName.errorMessage} />
                     )}
-                  </Grid>
-                  <Grid item md={6} lg={6}>
+                  </Col>
+                  <Col lg={12} xl={12}>
                     <label className={styles.lable}>Last Name</label>
                     <TextField
                       size="small"
@@ -388,9 +393,9 @@ const SignUp = () => {
                     {bio.lastName.isError && (
                       <ErrorBar errorText={bio.lastName.errorMessage} />
                     )}
-                  </Grid>
+                  </Col>
                   <div className={styles["martp"]} />
-                  <Grid item md={12} lg={12}>
+                  <Col lg={24} xl={24}>
                     <label className={styles.lable}>Personal Number</label>
                     <TextField
                       size="small"
@@ -403,9 +408,9 @@ const SignUp = () => {
                     {bio.personalNumber.isError && (
                       <ErrorBar errorText={bio.personalNumber.errorMessage} />
                     )}
-                  </Grid>
+                  </Col>
                   <div className={styles["martp"]} />
-                  <Grid item md={6} lg={6}>
+                  <Col lg={12} xl={12}>
                     <label className={styles.lable}>Department</label>
                     <Select
                       required
@@ -417,8 +422,8 @@ const SignUp = () => {
                     {bio.departments.isError && (
                       <ErrorBar errorText={bio.departments.errorMessage} />
                     )}
-                  </Grid>
-                  <Grid item md={6} lg={6}>
+                  </Col>
+                  <Col lg={12} xl={12}>
                     <label className={styles.lable}>Role</label>
                     <Select
                       required
@@ -430,20 +435,20 @@ const SignUp = () => {
                     {bio.roles.isError && (
                       <ErrorBar errorText={bio.roles.errorMessage} />
                     )}
-                  </Grid>
-                  <Grid align="center" md={12} lg={12}>
+                  </Col>
+                  <Col lg={24} xl={24} align="center">
                     <div className={styles["martp"]} />
                     <GroupedButtons data={buttonProps} />
-                  </Grid>
-                </Grid>
+                  </Col>
+                </Row>
               ) : null}
-            </Box>
-          </Grid>
-        </Grid>
-      </Box>
+            </div>
+          </Col>
+        </Row>
+      </div>
       {/* <Notification setOpen={setOpen} open={open.open} message={open.message} /> */}
       {auth.Loading ? <Loader /> : null}
-    </Container>
+    </MaxWidthContainer>
     
   );
 };

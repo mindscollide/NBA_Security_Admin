@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Grid, Box } from "@material-ui/core";
 import styles from "../Securityadmin.module.css";
 import { Typography, Space } from "antd";
 import {TextField,
@@ -9,6 +8,7 @@ import {TextField,
         Table,
         Modal,
         GridDataView} from "../../../../Components/Elements"
+import { Row, Col } from "antd";
 const AuditTrial = () => {
   const { Title } = Typography;
   const [actions, setAction] = useState({
@@ -225,52 +225,52 @@ const AuditTrial = () => {
   return (
     <>
       <Title level={3}>Audit Trial</Title>
-      <Grid container spacing={1}>
-        <Grid item lg={2} md={2} sm={12}>
+      <Row gutter={[8, 8]}>
+        <Col xl={4} lg={4} sm={24}>
           <TextField fullWidth label="WOF Code" size="small" />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
           <TextField fullWidth label="MISYS Customer Code" size="small" />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
           <TextField fullWidth label="Borrower NPL Code" size="small" />
-        </Grid>
-        <Grid item lg={4} md={4} sm={12}>
+        </Col>
+        <Col xl={8} lg={8} sm={24}>
           <TextField fullWidth label="Action By" size="small" />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
           <SelectBox label="Select Action" size="small" height="10px!important" />
-        </Grid>
+        </Col>
         <div className={styles["SelectAction"]}/>
-        <Grid item md={5} lg={5} sm={12}>
+        <Col lg={10} xl={10} sm={24}>
           <StartToEndDate label="Action on" width="400px" size="large" />
-        </Grid>
+        </Col>
 
-        <Grid item md={7} lg={7} sm={12} >
-          <Box display="flex">
-            <Box width={1.5 / 8}>
+        <Col lg={14} xl={14} sm={24}>
+          <div style={{ display: "flex" }}>
+            <div style={{ width: "18.75%" }}>
               <Button
                 applyClass="btnDarkSolid"
                 text="Search"
                 icon={<i className="icon-search icon-size-one"></i>}
               />
-            </Box>
+            </div>
             <div className={styles["marginst"]} />
-            <Box width={1 / 8}>
+            <div style={{ width: "12.5%" }}>
               <Button
                 applyClass="btnSecondarySolid"
                 text="Reset"
                 icon={<i className="icon-reset icon-size-one"></i>}
               />
-            </Box>
-          </Box>
-        </Grid>
+            </div>
+          </div>
+        </Col>
 
         <div className={styles["m-top"]} />
-        <Grid item md={12} lg={12} sm={12}>
+        <Col lg={24} xl={24} sm={24}>
           <Table rows={rows} columns={columns} pagination={false}  scroll={{ x: "max-content" }} />
-        </Grid>
-      </Grid>
+        </Col>
+      </Row>
 
       <Modal
         closeModal={handleCancel}
@@ -280,11 +280,11 @@ const AuditTrial = () => {
       >
         <GridDataView />
 
-        <Grid container>
-          <Grid item md={12} lg={12} sm={12}>
+        <Row>
+          <Col lg={24} xl={24} sm={24}>
             <Table rows={modalRows} columns={modalColumns} pagination={false} />
-          </Grid>
-        </Grid>
+          </Col>
+        </Row>
       </Modal>
     </>
   );

@@ -1,5 +1,4 @@
 import { Checkbox } from "antd";
-import { Box } from "@material-ui/core";
 import styles from "../UserManagement/checkboxlist.module.css";
 function onChange(checkedValues) {
   console.log("checked = ", checkedValues);
@@ -19,7 +18,7 @@ const CheckBoxesList = () => {
   return (
     <>
       <Checkbox.Group className={styles["checkBoxWidth"]} onChange={onChange}>
-        <Box className={styles["boxCheck"]} fullWidth>
+        <div className={styles["boxCheck"]}>
           <Checkbox value="CaptureWriteOff">
             <span
               // style={Styles.parentCheckBox}
@@ -43,12 +42,12 @@ const CheckBoxesList = () => {
           >
             Edit Write Off
           </Checkbox>
-        </Box>
+        </div>
       </Checkbox.Group>
 
       <div className={styles["marTop"]} />
       <Checkbox.Group className={styles["widthCheckBox"]} onChange={onChange}>
-        <Box className={styles["boxCheck"]}>
+        <div className={styles["boxCheck"]}>
           <Checkbox value="Reports">
             <span
               // style={Styles.parentCheckBox}
@@ -78,11 +77,11 @@ const CheckBoxesList = () => {
           >
             Balance Sheet Format
           </Checkbox>
-        </Box>
+        </div>
       </Checkbox.Group>
       <div className={styles["marTop"]} />
       <Checkbox.Group className={styles["widthCheckBox"]} onChange={onChange}>
-        <Box className={styles["boxCheck"]}>
+        <div className={styles["boxCheck"]}>
           <Checkbox value="Audit rail">
             <span
               // style={Styles.parentCheckBox}
@@ -113,7 +112,7 @@ const CheckBoxesList = () => {
           >
             Currently Logged in Users
           </Checkbox>
-        </Box>
+        </div>
       </Checkbox.Group>
     </>
   );

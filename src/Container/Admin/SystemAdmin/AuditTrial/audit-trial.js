@@ -1,13 +1,11 @@
 import React, { useState,useEffect } from "react";
-import { Grid, Box } from "@material-ui/core";
 import { Typography, Space } from "antd";
-import AddIcon from "@material-ui/icons/Add";
-import Search from "@material-ui/icons/Search";
-import Edit from "@material-ui/icons/Edit";
-import Restore from "@material-ui/icons/Restore";
+import { PlusOutlined as AddIcon } from "@ant-design/icons";
+import { SearchOutlined as Search } from "@ant-design/icons";
+import { EditOutlined as Edit } from "@ant-design/icons";
+import { HistoryOutlined as Restore } from "@ant-design/icons";
 import styles from "../systemAdmin.module.css";
 import {
-  CheckBox,
   SelectBox,
   Button,
   Table,
@@ -19,6 +17,7 @@ import {
 } from "../../../../Components/Elements";
 import { useDispatch, useSelector } from "react-redux";
 
+import { Row, Col } from "antd";
 const ApprovalFlow = () => {
   const { Title ,Text} = Typography;
   const dispatch = useDispatch();
@@ -127,8 +126,8 @@ const ApprovalFlow = () => {
   return (
     <>
       <Title level={3}>Audit Trail</Title>
-      <Grid container spacing={1}>
-        <Grid item lg={2} md={2} sm={12}>
+      <Row gutter={[8, 8]}>
+        <Col xl={4} lg={4} sm={24}>
           <TextField
             name={"WofCode"}
             fullWidth
@@ -137,8 +136,8 @@ const ApprovalFlow = () => {
             change={handleChange}
             value={State.ApprovalFlowName}
           />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
           <TextField
             fullWidth
             name={"MysisCustomerCode"}
@@ -147,8 +146,8 @@ const ApprovalFlow = () => {
             change={handleChange}
             value={State.ApprovalFlowDescription}
           />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
           <TextField
             fullWidth
             name={"BorrowerNPLCode"}
@@ -157,8 +156,8 @@ const ApprovalFlow = () => {
             change={handleChange}
             value={State.ApprovalFlowDescription}
           />
-        </Grid>
-        <Grid item lg={4} md={4} sm={12}>
+        </Col>
+        <Col xl={8} lg={8} sm={24}>
           <TextField
             fullWidth
             name={"ActionBy"}
@@ -167,8 +166,8 @@ const ApprovalFlow = () => {
             change={handleChange}
             value={State.ApprovalFlowDescription}
           />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
         <SelectBox 
           label="Select Action"
           // change={handleUser}
@@ -177,9 +176,9 @@ const ApprovalFlow = () => {
           name="RemainingUser"
           propertyName={"Fullname"}
            />
-        </Grid>
+        </Col>
       
-        <Grid item lg={4} md={4} sm={12}>
+        <Col xl={8} lg={8} sm={24}>
                 <StartToEndDate
                   // change={datehandler}
                   label={"Action On"}
@@ -189,8 +188,8 @@ const ApprovalFlow = () => {
                   // endvalue={form.DateTO!==null && form.DateFrom!=="" ?DateDisplayFormat(form.DateTO):''}
                   DateRange={true}
                 />
-              </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+              </Col>
+        <Col xl={4} lg={4} sm={24}>
         <Button
           text="Search"
           icon={<Search />}
@@ -198,19 +197,19 @@ const ApprovalFlow = () => {
           size="small"
           // click={()=>dispatch(SearchApprovalFlow(State.ApprovalFlowName,State.ApprovalFlowDescription))}
         />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
         <Button
           text="Reset"
           icon={<Restore />}
           applyClass="btnDarkSolid"
           size="small"
         />
-        </Grid>
-        <Grid className={styles["mtop"]} item lg={12} md={11} sm={12}>
+        </Col>
+        <Col className={styles["mtop"]} xl={24} lg={22} sm={24}>
           <Table rows={[{name:"adssada"}]} columns={columns} scroll={{ x: "max-content" }} />
-        </Grid>
-      </Grid>
+        </Col>
+      </Row>
       <Modal
         modalTitle={<b>Audit Detail</b>}
         closeModal={handleCancel}
@@ -222,33 +221,33 @@ const ApprovalFlow = () => {
         
         {isModalVisible && (
           <>
-            <Box
+            <div
               // display="flex"
               // justifyContent="center"
               // style={{ padding: "10px" }}
               className={styles["Boxdisplay"]}
             >
-              <Grid container spacing={2}>
-              <Grid className={styles["mtop"]} item lg={6} md={6} sm={12}>
+              <Row gutter={[16, 16]}>
+              <Col className={styles["mtop"]} xl={12} lg={12} sm={24}>
               <Text className={styles["containerWidth"]}>Action By</Text>
-                </Grid>
-                <Grid className={styles["mtop"]} item lg={6} md={6} sm={12}>
+                </Col>
+                <Col className={styles["mtop"]} xl={12} lg={12} sm={24}>
               <Text className={styles["containerWidth"]}>Action On</Text>
-                </Grid>
-                <Grid className={styles["mtop"]} item lg={6} md={6} sm={12}>
+                </Col>
+                <Col className={styles["mtop"]} xl={12} lg={12} sm={24}>
               <Text className={styles["containerWidth"]}>Description</Text>
-                </Grid>
+                </Col>
              
-                <Grid className={styles["mtop"]} item lg={12} md={12} sm={12}>
+                <Col className={styles["mtop"]} xl={24} lg={24} sm={24}>
                   <Table
                     rows={[]}
                     columns={columnsForModal}
                     pagination={false}
                     scroll={{ x: "max-content" }}
                   />
-                </Grid>
-              </Grid>
-            </Box>
+                </Col>
+              </Row>
+            </div>
             <div className={styles["marginTp"]} />
           </>
         )}

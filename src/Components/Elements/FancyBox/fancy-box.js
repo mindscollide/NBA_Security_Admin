@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
 import styles from "./style.module.css";
-import { Box } from "@material-ui/core";
 import { Space } from "antd";
-import Grid from "@material-ui/core/Grid";
 import {Notification} from '../Notifications'
 import {NumberFormatCustom,FormattedInputs} from '../FormatedInput/FormatedInput'
+import { Row, Col } from "antd";
 const FancyBox = ({
   ViewState,
   title,
@@ -144,14 +143,13 @@ const FancyBox = ({
     }
   },[state?state:''])
   return (
-    <Grid
-      container
-      spacing={2}
+    <Row
+      gutter={[16, 0]}
       // style={{ backgroundColor: "#e7f5f4", padding: "1%" }}
-      className={styles["gridStyle"]}
+      className={`mui-spacing-2 ${styles["gridStyle"]}`}
     >
         <Notification setOpen={setstate} open={State.open} message={State.message} />
-      <Grid item lg={4} md={4} sm={12}>
+      <Col xl={8} lg={8} sm={24}>
         <div className={styles.sectionConsolidated}>
           <div className={styles.box}>
             <div className={styles.boxHeading + " " + isDisable}>
@@ -229,7 +227,7 @@ const FancyBox = ({
                 required={required}
               />
               <div className={styles["contentbox"]}/>
-              <Box className={styles["boxDisplay"]}>
+              <div className={styles["boxDisplay"]}>
                 <Space>
                   <FormattedInputs
                    onblur={onBlurOtherCharges}
@@ -270,7 +268,7 @@ const FancyBox = ({
                     required={required}
                   />
                 </Space>
-              </Box>
+              </div>
               <div className={styles["contentbox"]}/>
               <FormattedInputs
 
@@ -287,8 +285,8 @@ const FancyBox = ({
             </div>
           </div>
         </div>
-      </Grid>
-      <Grid item lg={4} md={4} sm={12}>
+      </Col>
+      <Col xl={8} lg={8} sm={24}>
         <div className={styles.sectionConsolidated}>
           <div className={styles.box}>
             <div className={styles.boxHeading + " " + isDisable}>
@@ -366,7 +364,7 @@ const FancyBox = ({
                 required={required}
               />
               <div className={styles["contentbox"]}/>
-              <Box className={styles["boxDisplay"]}>
+              <div className={styles["boxDisplay"]}>
                 <Space>
                   <FormattedInputs
                    onblur={onBlurOtherCharges}
@@ -407,7 +405,7 @@ const FancyBox = ({
                     required={required}
                   />
                 </Space>
-              </Box>
+              </div>
               <div className={styles["contentbox"]}/>
               <FormattedInputs
                 value={APBSTotal}
@@ -423,8 +421,8 @@ const FancyBox = ({
             </div>
           </div>
         </div>
-      </Grid>
-      <Grid item lg={4} md={4} sm={12}>
+      </Col>
+      <Col xl={8} lg={8} sm={24}>
         <div className={styles.sectionConsolidated}>
           <div className={styles.box}>
             <div className={styles.boxHeading + " " + isDisable}>
@@ -489,7 +487,7 @@ const FancyBox = ({
                 required={required}
               />
               <div className={styles["contentbox"]}/>
-              <Box className={styles["boxDisplay"]}>
+              <div className={styles["boxDisplay"]}>
                 <Space>
                   <FormattedInputs
                    onblur={onBlurOtherCharges}
@@ -529,7 +527,7 @@ const FancyBox = ({
                     required={required}
                   />
                 </Space>
-              </Box>
+              </div>
               <div className={styles["contentbox"]}/>
               <FormattedInputs
                 value={FRATotal}
@@ -544,8 +542,8 @@ const FancyBox = ({
             </div>
           </div>
         </div>
-      </Grid>
-    </Grid>
+      </Col>
+    </Row>
   );
 };
 

@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Grid, Box } from "@material-ui/core";
+import { PlusOutlined as AddIcon, HistoryOutlined as Restore } from "@ant-design/icons";
 import { Typography } from "antd";
-import AddIcon from "@material-ui/icons/Add";
-import Restore from "@material-ui/icons/Restore";
 // import {StopOutlined} from  '@material-ui/icons/StopOutlined';
 
 import { useDispatch, useSelector } from "react-redux";
@@ -28,6 +26,7 @@ import {
   getAllUserData,
   editUser,
 } from "../../../../../store/actions/request-actions";
+import { Row, Col } from "antd";
 const AddEditUsers = () => {
   const { Title } = Typography;
   const state = useSelector((state) => state);
@@ -920,8 +919,8 @@ const AddEditUsers = () => {
   return (
     <>
       <Title level={3}>Edit User</Title>
-      <Grid container spacing={1}>
-        <Grid item lg={3} md={3} sm={12}>
+      <Row className="mui-spacing-1" gutter={[8, 0]}>
+        <Col xl={6} lg={6} sm={24}>
           <TextField
             fullWidth
             label="Login ID"
@@ -931,8 +930,8 @@ const AddEditUsers = () => {
             value={searchData.LoginID}
             change={fieldsHandler}
           />
-        </Grid>
-        {/* <Grid item lg={3} md={3} sm={12}>
+        </Col>
+        {/* <Col xl={6} lg={6} sm={24}>
           <TextField
             fullWidth
             label="Email"
@@ -941,8 +940,8 @@ const AddEditUsers = () => {
             value={searchData.Email}
             change={fieldsHandler}
           />
-        </Grid> */}
-        <Grid item lg={3} md={3} sm={12}>
+        </Col> */}
+        <Col xl={6} lg={6} sm={24}>
           <TextField
             fullWidth
             label="First Name"
@@ -952,8 +951,8 @@ const AddEditUsers = () => {
             value={searchData.FirstName}
             change={fieldsHandler}
           />
-        </Grid>
-        <Grid item lg={3} md={3} sm={12}>
+        </Col>
+        <Col xl={6} lg={6} sm={24}>
           <TextField
             fullWidth
             label="Last Name"
@@ -963,8 +962,8 @@ const AddEditUsers = () => {
             value={searchData.LastName}
             change={fieldsHandler}
           />
-        </Grid>
-        <Grid item lg={3} md={3} sm={12}>
+        </Col>
+        <Col xl={6} lg={6} sm={24}>
           <SelectBox
             label="Select Role"
             size="small"
@@ -975,8 +974,8 @@ const AddEditUsers = () => {
             value={userRoleValue}
             change={fieldsHandler}
           />
-        </Grid>
-        <Grid item lg={3} md={3} sm={12}>
+        </Col>
+        <Col xl={6} lg={6} sm={24}>
           <SelectBox
             label="Select Status"
             size="small"
@@ -987,18 +986,18 @@ const AddEditUsers = () => {
             value={userStatusValue}
             change={fieldsHandler}
           />
-        </Grid>
-        <Grid item md={6} lg={6} sm={12} align="right">
-          <Box className={styles["boxdisplay"]}>
-            <Box className={styles["boxWidth"]}>
+        </Col>
+        <Col lg={12} xl={12} sm={24} align="right">
+          <div className={styles["boxdisplay"]}>
+            <div className={styles["boxWidth"]}>
               <Button
                 applyClass="btnDarkSolid"
                 text="Search"
                 icon={<i className="icon-search icon-size-one"></i>}
                 click={searchHandler}
               />
-            </Box>
-            <Box className={styles["boxWidth"]}>
+            </div>
+            <div className={styles["boxWidth"]}>
               <Button
                 text="Reset"
                 icon={<Restore />}
@@ -1006,20 +1005,20 @@ const AddEditUsers = () => {
                 size="small"
                 click={resetData}
               />
-            </Box>
-          </Box>
-        </Grid>
+            </div>
+          </div>
+        </Col>
 
         <div className={styles["tableMarign"]}/>
-        <Grid item md={12} lg={12} sm={12}>
+        <Col lg={24} xl={24} sm={24}>
           <Table
             rows={row}
             columns={columns}
             pagination={false}
             scroll={{ x: "max-content" }}
           />
-        </Grid>
-      </Grid>
+        </Col>
+      </Row>
 
       {/* modal starts here */}
       <Modal
@@ -1036,26 +1035,26 @@ const AddEditUsers = () => {
       >
         {actions.add && (
           <>
-            <Box
+            <div
               className={styles["addbox"]}
             >
               <div className="icon-add-user icon-size-two"></div>
               <Title level={3} align="center">
                 Are you sure you want add to user?
               </Title>
-            </Box>
-            <Box align="center">
+            </div>
+            <div align="center">
               <Button
                 click={handleCancel}
                 applyClass="btnBorderStyledBeach"
                 text="Proceed"
                 endIcon={<i className="icon-proceed icon-size-one"></i>}
               />
-            </Box>
+            </div>
           </>
         )}
         {actions.edit && (
-          <Box
+          <div
             className={styles["editbox"]}
           >
             <TextField
@@ -1067,8 +1066,8 @@ const AddEditUsers = () => {
               disabled={true}
             />
             <div className={styles["editboxMarin"]} />
-            <Grid container spacing={2}>
-              <Grid item md={6} lg={6} sm={6}>
+            <Row className="mui-spacing-2" gutter={[16, 0]}>
+              <Col lg={12} xl={12} sm={12}>
                 <SelectBox
                   label="Select Role"
                   name="SelectRole"
@@ -1076,8 +1075,8 @@ const AddEditUsers = () => {
                   value={userMRole}
                   change={editUserDataHnaler}
                 />
-              </Grid>
-              <Grid item md={6} lg={6} sm={6}>
+              </Col>
+              <Col lg={12} xl={12} sm={12}>
                 <SelectBox
                   label="Select Status"
                   name="SelectStaus"
@@ -1085,11 +1084,11 @@ const AddEditUsers = () => {
                   value={userMStatus}
                   change={editUserDataHnaler}
                 />
-              </Grid>
-            </Grid>
+              </Col>
+            </Row>
             <div className={styles["editboxMarinTop"]} />
             <GroupedButtons data={editButtonProps} />
-          </Box>
+          </div>
         )}
       </Modal>
       {/* a separate modal for edit user prompt */}
@@ -1100,22 +1099,22 @@ const AddEditUsers = () => {
             modalState={isModalVisible}
             width={700}
           >
-            <Box
+            <div
               className={styles["addbox"]}
             >
               <div className="icon-update-user icon-size-two"></div>
               <Title level={3} align="center">
                 Are you sure you want to update?
               </Title>
-            </Box>
-            <Box align="center">
+            </div>
+            <div align="center">
               <Button
                 click={handleProceed}
                 applyClass="btnBorderStyledBeach"
                 text="Proceed"
                 endIcon={<i className="icon-proceed icon-size-one"></i>}
               />
-            </Box>
+            </div>
           </Modal>
         </>
       )}

@@ -1,8 +1,7 @@
 import React from "react";
 import { DatePicker, Space, Typography } from "antd";
-import { Box } from "@material-ui/core";
 import styles from "./startDate.module.css";
-import moment from "moment";
+import dayjs from "dayjs";
 const StartToEndDate = ({ label, width, size, change, DateRange ,startvalue,endvalue}) => {
   const { Text } = Typography;
   const { RangePicker } = DatePicker;
@@ -17,20 +16,20 @@ const StartToEndDate = ({ label, width, size, change, DateRange ,startvalue,endv
   };
   const disabledDate = (value) => {
     // Can not select future dates
-    return value && value > moment().endOf("day");
+    return value && value > dayjs().endOf("day");
   };
   return (
-    <Box className={styles["boxStart"]}>
+    <div className={styles["boxStart"]}>
       {label ? <Text className={styles["textWidth"]}>{label}</Text> : null}
       <RangePicker
         disabledDate={DateRange ? disabledDate : false}
         onChange={picker}
-        value={startvalue && endvalue?[moment(startvalue, dateFormat), moment(endvalue, dateFormat)]:null}
+        value={startvalue && endvalue?[dayjs(startvalue, dateFormat), dayjs(endvalue, dateFormat)]:null}
         format={dateFormat}
         size={size}
         // style={{ width: `${width}`, marginLeft: "5px" }}
       />
-    </Box>
+    </div>
   );
 };
 

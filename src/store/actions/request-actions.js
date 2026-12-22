@@ -152,7 +152,7 @@ const editUserFail = (response, message) => {
 };
 // APIS
 const newRequestList = (UserData) => {
-  let history = Helper.history;
+  let navigate = Helper.navigate;
   let Data = {
     UserID: UserData,
   };
@@ -494,7 +494,7 @@ const getAllUserData = (UserData) => {
         if (response.data.responseCode === 417) {
           console.log("refresh");
           await dispatch(refreshToken());
-          dispatch("getAllUserData", getAllUserData(UserData));
+          dispatch(getAllUserData(UserData));
           console.log("sync");
         } else if (response.data.responseCode === 200) {
           console.log(response.data);
@@ -555,7 +555,7 @@ const editUser = (UserData, resetSearchData) => {
         if (response.data.responseCode === 417) {
           console.log("refresh");
           await dispatch(refreshToken());
-          dispatch(getAllUserData(UserData));
+          dispatch(editUser(UserData, resetSearchData));
           console.log("sync");
         } else if (response.data.responseCode === 200) {
           console.log(response.data);

@@ -1,8 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { ViewWriteOff,NullState } from "../../../../store/actions/write-off-actions";
 import React, { useEffect, useState, useRef } from "react";
-import { Grid ,Box} from "@material-ui/core";
-import AddIcon from "@material-ui/icons/Add";
+import { PlusOutlined as AddIcon } from "@ant-design/icons";
 import { Typography, Radio } from "antd";
 import {
   Paper,
@@ -31,6 +30,7 @@ import {
   GetWOFReason,
   } from "../../../../store/actions/setup-forms-actions";
 
+import { Row, Col } from "antd";
 const ViewWriteOffs = () => {
   const { Title } = Typography;
   const WriteOffData = useSelector((state) => state.writeOffCases.WriteOffData);
@@ -292,8 +292,8 @@ const ViewWriteOffs = () => {
     <>
       <Title level={2}>View Write Off</Title>
       <Paper padding="1">
-        <Grid container spacing={2}>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+        <Row gutter={[16, 16]}>
+          <Col xl={6} lg={6} sm={24} xs={24}>
             <TextField
               label="Misys Customer Code"
               size="small"
@@ -307,9 +307,9 @@ const ViewWriteOffs = () => {
               value={misysSection.MisysCode}
               name="MisysCode"
             />
-          </Grid>
+          </Col>
         
-          <Grid item lg={2} md={2} sm={12} xs={12}>
+          <Col xl={4} lg={4} sm={24} xs={24}>
             <TextField
               name=""
               size="small"
@@ -319,8 +319,8 @@ const ViewWriteOffs = () => {
               label={"WOF Code"}
               fullWidth
             />
-          </Grid>
-          <Grid item lg={2} md={2} sm={12} xs={12}>
+          </Col>
+          <Col xl={4} lg={4} sm={24} xs={24}>
             <TextField
               value={misysSection.NPLCode}
               size="small"
@@ -330,8 +330,8 @@ const ViewWriteOffs = () => {
               textLength={7}
               name="NPLCode"
             />
-          </Grid>
-          <Grid item lg={5} md={5} sm={12} xs={12}>
+          </Col>
+          <Col xl={10} lg={10} sm={24} xs={24}>
             <TextField
               value={misysSection.BorrowerName}
               size="small"
@@ -341,8 +341,8 @@ const ViewWriteOffs = () => {
               disable
               name="BorrowerName"
             />
-          </Grid>
-          <Grid item lg={6} md={6} sm={12} xs={12}>
+          </Col>
+          <Col xl={12} lg={12} sm={24} xs={24}>
             <TextField
               value={misysSection.AddressOfBorrower}
               name="AddressOfBorrower"
@@ -352,8 +352,8 @@ const ViewWriteOffs = () => {
               disable
               textLength={300}
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
             <TextField
               value={misysSection.NTNNumber}
               name="NTNNumber"
@@ -363,8 +363,8 @@ const ViewWriteOffs = () => {
               disable
               textLength={13}
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
             <SelectBox
               name="ManagementUnitID"
               option={setupForms.ManagementUnits}
@@ -373,11 +373,11 @@ const ViewWriteOffs = () => {
               value={misysSection.ManagementUnitID}
               disable
             />
-          </Grid>
-          <Grid item lg={5} md={5} sm={12} xs={12}>
+          </Col>
+          <Col xl={10} lg={10} sm={24} xs={24}>
                 <b style={{fontSize:"1rem"}}>Sundry Analysis</b>
                 <div style={{ marginTop: "10px" }} />
-              <Box display="flex">
+              <div style={{ display: "flex" }}>
               <TextField
                 value={misysSection.SCode}
                 size="small"
@@ -397,9 +397,9 @@ const ViewWriteOffs = () => {
                 name="SDescription"
                 disable
               />
-              </Box>
-            </Grid>
-          <Grid item lg={4} md={4} sm={12} xs={12}>
+              </div>
+            </Col>
+          <Col xl={8} lg={8} sm={24} xs={24}>
           <div style={{marginTop:"35px"}}/>
             <SelectBox
               name="BorrowerTypeID"
@@ -409,8 +409,8 @@ const ViewWriteOffs = () => {
               disable
               value={misysSection.BorrowerTypeID}
             />
-          </Grid>
-          <Grid item lg={2} md={2} sm={12} xs={12}>
+          </Col>
+          <Col xl={4} lg={4} sm={24} xs={24}>
               <div style={{ marginTop: "35px" }} />
               <TextField
                 label={"IParty ID"}
@@ -421,13 +421,13 @@ const ViewWriteOffs = () => {
                 value={misysSection.IParty}
                 fullWidth
               />
-            </Grid>
-        </Grid>
+            </Col>
+        </Row>
       </Paper>
       <div style={{ marginTop: "20px" }} />
       <Paper padding="1">
-        <Grid container spacing={2}>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+        <Row gutter={[16, 16]}>
+          <Col xl={6} lg={6} sm={24} xs={24}>
             <SelectBox
               option={accountNumbersFromStore && accountNumbersFromStore}
               change={AcountSelection}
@@ -435,8 +435,8 @@ const ViewWriteOffs = () => {
               label="Account Number"
               name="AccountNumber"
             />
-          </Grid>
-          <Grid item lg={2} md={2} sm={12} xs={12}>
+          </Col>
+          <Col xl={4} lg={4} sm={24} xs={24}>
             <TextField
               value={AccountDetails.branchCode}
               size="small"
@@ -446,8 +446,8 @@ const ViewWriteOffs = () => {
               name="BranchCode"
               disable
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
             <TextField
               value={AccountDetails.branchName}
               name="BranchName"
@@ -457,8 +457,8 @@ const ViewWriteOffs = () => {
               textLength={300}
               disable
             />
-          </Grid>
-          <Grid item lg={2} md={2} sm={12} xs={12}>
+          </Col>
+          <Col xl={4} lg={4} sm={24} xs={24}>
             <TextField
               name="RegionCode"
               size="small"
@@ -468,8 +468,8 @@ const ViewWriteOffs = () => {
               textLength={2}
               disable
             />
-          </Grid>
-          <Grid item lg={2} md={2} sm={12} xs={12}>
+          </Col>
+          <Col xl={4} lg={4} sm={24} xs={24}>
             <TextField
               name="RegionName"
               size="small"
@@ -479,8 +479,8 @@ const ViewWriteOffs = () => {
               textLength={40}
               disable
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
           <div style={{ marginTop:22}}/>
             <TextField
               name="FacCode"
@@ -491,8 +491,8 @@ const ViewWriteOffs = () => {
               disable
               value={AccountDetails.facCode}
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
           <div style={{ marginTop:22}}/>
             <TextField
               name="FacName"
@@ -503,8 +503,8 @@ const ViewWriteOffs = () => {
               disable
               value={AccountDetails.facName}
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
           <div style={{ marginTop:22}}/>
           <DatePicker
                 name="LRDate"
@@ -515,8 +515,8 @@ const ViewWriteOffs = () => {
                 value={AccountDetails.lrDate?DateDisplayFormat(AccountDetails.lrDate):null}
                 placeholder={"Sanction/Last Renewal Date"}
               />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
             <FormattedInputs
               name="LRAmount"
               // type="number"
@@ -527,8 +527,8 @@ const ViewWriteOffs = () => {
               textLength={(999, 999, 999, 999, 999.99)}
               value={AccountDetails.lrAmount}
             />
-          </Grid>
-        </Grid>
+          </Col>
+        </Row>
         <div style={{ marginTop: "20px" }} />
         <FancyBox
           state={null}
@@ -538,14 +538,13 @@ const ViewWriteOffs = () => {
           FRATotal={AccountDetails.fraTotal}
           disable={true}
         />
-        <Grid
-          container
-          spacing={2}
+        <Row
+          gutter={[16, 16]}
           style={{ backgroundColor: "#e7f5f4", padding: "1%" }}
         >
-          <Grid item lg={12} md={12} sm={12} xs={12} align="center">
+          <Col xl={24} lg={24} sm={24} xs={24} align="center">
             <Title level={4}>Consolidated</Title>
-          </Grid>
+          </Col>
           <ConsolidateBox
             ViewState={consolidateCalculatorBox}
             FRATotal={consolidateCalculatorBox.fraTotal}
@@ -553,13 +552,13 @@ const ViewWriteOffs = () => {
             APBSTotal={consolidateCalculatorBox.apbsTotal}
             disable={true}
           />
-        </Grid>
+        </Row>
       </Paper>
       <div style={{ marginTop: "20px" }} />
       <Paper padding="1">
         <Title level={4}>Additional Detail</Title>
-        <Grid container spacing={1}>
-          <Grid item lg={3} md={3} sm={12}>
+        <Row gutter={[8, 8]}>
+          <Col xl={6} lg={6} sm={24}>
             <SelectBox
               label="Classification of Advances"
               option={setupForms.ClassificationOfAdvances}
@@ -568,8 +567,8 @@ const ViewWriteOffs = () => {
               value={additionalDetailsSection.advanceClassificationID}
               disable
             />
-          </Grid>
-          <Grid item lg={4} md={4} sm={12}>
+          </Col>
+          <Col xl={8} lg={8} sm={24}>
             <label>
               {" "}
               <b>Charge Off</b>{" "}
@@ -587,8 +586,8 @@ const ViewWriteOffs = () => {
                 Old Charge-Off
               </Radio>
             </Radio.Group>
-          </Grid>
-          <Grid item lg={2} md={2} sm={12}>
+          </Col>
+          <Col xl={4} lg={4} sm={24}>
             <TextField
               fullWidth
               label="Approval Number"
@@ -598,8 +597,8 @@ const ViewWriteOffs = () => {
               name="ApprovalNumber"
               value={additionalDetailsSection.approvalNumber}
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24}>
              <DatePicker
                 size="large"
                 width="100%"
@@ -609,8 +608,8 @@ const ViewWriteOffs = () => {
                 name="DateOfApproval"
                 value={additionalDetailsSection.dateOfApproval?DateDisplayFormat(additionalDetailsSection.dateOfApproval):null}
               />
-          </Grid>
-          <Grid item lg={5} md={5} sm={12}>
+          </Col>
+          <Col xl={10} lg={10} sm={24}>
             <DatePicker
                 size="large"
                 width="100%"
@@ -620,8 +619,8 @@ const ViewWriteOffs = () => {
                 placeholder={"Date of Write off *"}
                 value={additionalDetailsSection.dateOfWriteOff?DateDisplayFormat(additionalDetailsSection.dateOfWriteOff):null}
               />
-          </Grid>
-          <Grid item lg={4} md={4} sm={12}>
+          </Col>
+          <Col xl={8} lg={8} sm={24}>
             <SelectBox
               label="Reason of Write off"
               option={setupForms.WOFReasons}
@@ -630,8 +629,8 @@ const ViewWriteOffs = () => {
               disable
               value={additionalDetailsSection.writeOffReason}
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} align="left">
+          </Col>
+          <Col xl={6} lg={6} sm={24} align="left">
             <label>
               {" "}
               <b>Remarks</b>{" "}
@@ -645,14 +644,14 @@ const ViewWriteOffs = () => {
               <Radio value={1}>Settlement</Radio>
               <Radio value={2}>Book Cleaning</Radio>
             </Radio.Group>
-          </Grid>
-        </Grid>
+          </Col>
+        </Row>
       </Paper>
       <div style={{ marginTop: "20px" }} />
       <Paper padding="1">
         <Title level={4}>Collateral</Title>
-        <Grid container spacing={2}>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+        <Row gutter={[16, 16]}>
+          <Col xl={6} lg={6} sm={24} xs={24}>
           <div style={{ marginTop: "20px" }} />
             <SelectBox
               label="Nature of Security"
@@ -662,8 +661,8 @@ const ViewWriteOffs = () => {
               value={collateralSection.natureOfSecurity}
               disable
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
           <div style={{ marginTop: "20px" }} />
             <SelectBox
               label="Nature of Charge"
@@ -673,8 +672,8 @@ const ViewWriteOffs = () => {
               value={collateralSection.natureOfCharge}
               disable
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
             <FormattedInputs
               // type="number"
               fullWidth
@@ -685,8 +684,8 @@ const ViewWriteOffs = () => {
               value={collateralSection.fsValue}
               disable
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
           <div style={{ marginTop: "20px" }} />
           <DatePicker
                 size="large"
@@ -698,8 +697,8 @@ const ViewWriteOffs = () => {
                   DateDisplayFormat(collateralSection.dateOfValuation):null}
                 DateRange
               />
-          </Grid>
-          <Grid item lg={12} md={12} sm={12} xs={12}>
+          </Col>
+          <Col xl={24} lg={24} sm={24} xs={24}>
             <FormattedInputs
               fullWidth
               label="Sale of Security"
@@ -709,8 +708,8 @@ const ViewWriteOffs = () => {
               value={collateralSection.saleOfSecurity}
               disable
             />
-          </Grid>
-          <Grid item lg={12} md={12} sm={12} xs={12}>
+          </Col>
+          <Col xl={24} lg={24} sm={24} xs={24}>
             <TextField
               fullWidth
               label=" Details of Securities held by the bank at the time of approving write off case"
@@ -720,8 +719,8 @@ const ViewWriteOffs = () => {
               value={collateralSection.detailsOfSecurity}
               disable
             />
-          </Grid>
-          <Grid item lg={6} md={6} sm={12} xs={12}>
+          </Col>
+          <Col xl={12} lg={12} sm={24} xs={24}>
             <TextField
               fullWidth
               label="Change in Securities held by the bank during the loan period"
@@ -731,8 +730,8 @@ const ViewWriteOffs = () => {
               value={collateralSection.changeInSecurity}
               disable
             />
-          </Grid>
-          <Grid item lg={6} md={6} sm={12} xs={12}>
+          </Col>
+          <Col xl={12} lg={12} sm={24} xs={24}>
             <TextField
               fullWidth
               label="Details security by the bank at approving W-off"
@@ -742,8 +741,8 @@ const ViewWriteOffs = () => {
               value={collateralSection.securitybyBankAtWriteOff}
               disable
             />
-          </Grid>
-          <Grid item lg={6} md={6} sm={12} xs={12}>
+          </Col>
+          <Col xl={12} lg={12} sm={24} xs={24}>
             <div style={{ marginTop: "20px" }} />
             <label>
               <b>
@@ -761,8 +760,8 @@ const ViewWriteOffs = () => {
               <Radio value={1}>Yes</Radio>
               <Radio value={2}>No</Radio>
             </Radio.Group>
-          </Grid>
-          <Grid item lg={6} md={6} sm={12} xs={12}>
+          </Col>
+          <Col xl={12} lg={12} sm={24} xs={24}>
             <div style={{ marginTop: "20px" }} />
             <label>
               <b>
@@ -780,8 +779,8 @@ const ViewWriteOffs = () => {
               <Radio value={1}>Yes</Radio>
               <Radio value={2}>No</Radio>
             </Radio.Group>
-          </Grid>
-          <Grid item lg={6} md={6} sm={12} xs={12}>
+          </Col>
+          <Col xl={12} lg={12} sm={24} xs={24}>
             <div style={{ marginTop: "20px" }} />
             <label>
               {" "}
@@ -796,8 +795,8 @@ const ViewWriteOffs = () => {
               <Radio value={1}>Yes</Radio>
               <Radio value={2}>No</Radio>
             </Radio.Group>
-          </Grid>
-          <Grid item lg={6} md={6} sm={12} xs={12}>
+          </Col>
+          <Col xl={12} lg={12} sm={24} xs={24}>
             <div style={{ marginTop: "20px" }} />
             <label>
               <b>
@@ -813,14 +812,14 @@ const ViewWriteOffs = () => {
               <Radio value={1}>Yes</Radio>
               <Radio value={2}>No</Radio>
             </Radio.Group>
-          </Grid>
-        </Grid>
+          </Col>
+        </Row>
       </Paper>
       <div style={{ marginTop: "20px" }} />
       <Paper padding="1">
         <Title level={4}>Recovery After Write-off</Title>
-        <Grid container spacing={1}>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+        <Row gutter={[8, 8]}>
+          <Col xl={6} lg={6} sm={24} xs={24}>
           <b style={{ fontSize: "0.7rem" }}>{"Date of Recovery"}</b>
              <DatePicker
                 width="100%"
@@ -832,8 +831,8 @@ const ViewWriteOffs = () => {
                 placeholder={"Date of Recovery"}
                 name="DateOfRecovery"
               />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
             <FormattedInputs
               // type="number"
               fullWidth
@@ -844,8 +843,8 @@ const ViewWriteOffs = () => {
               value={recoveryWriteOffSection.principal}
               disable
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
             <FormattedInputs
               // type="number"
               fullWidth
@@ -856,8 +855,8 @@ const ViewWriteOffs = () => {
               value={recoveryWriteOffSection.nominated}
               disable
             />
-          </Grid>
-          <Grid item lg={3} md={3} sm={12} xs={12}>
+          </Col>
+          <Col xl={6} lg={6} sm={24} xs={24}>
             <FormattedInputs
               // type="number"
               fullWidth
@@ -868,10 +867,10 @@ const ViewWriteOffs = () => {
               value={recoveryWriteOffSection.nonaccural}
               disable
             />
-          </Grid>
+          </Col>
           <div style={{ marginTop: "10px" }} />
-          <Grid container spacing={1}>
-            <Grid item lg={5} md={5} sm={12} xs={12}>
+          <Row gutter={[8, 8]}>
+            <Col xl={10} lg={10} sm={24} xs={24}>
               <FormattedInputs
                 // type="number"
                 fullWidth
@@ -882,8 +881,8 @@ const ViewWriteOffs = () => {
                 value={recoveryWriteOffSection.otherCharges}
                 disable
               />
-            </Grid>
-            <Grid item lg={5} md={5} sm={12} xs={12}>
+            </Col>
+            <Col xl={10} lg={10} sm={24} xs={24}>
               <FormattedInputs
                 // type="number"
                 fullWidth
@@ -894,8 +893,8 @@ const ViewWriteOffs = () => {
                 value={recoveryWriteOffSection.penalInterest}
                 disable
               />
-            </Grid>
-            <Grid item lg={2} md={2} sm={12} xs={12}>
+            </Col>
+            <Col xl={4} lg={4} sm={24} xs={24}>
               <FormattedInputs
                 // type="number"
                 fullWidth
@@ -906,9 +905,9 @@ const ViewWriteOffs = () => {
                 value={recoveryWriteOffSection.total}
                 disable
               />
-            </Grid>
-          </Grid>
-        </Grid>
+            </Col>
+          </Row>
+        </Row>
       </Paper>
       <div style={{ marginTop: "20px" }} />
       <Title level={2}>Sponsor / Owner Details</Title>
@@ -916,8 +915,8 @@ const ViewWriteOffs = () => {
       {sponsorOwnerDetail &&
         sponsorOwnerDetail.map((item, ind) => (
           <Paper padding="2" key={ind}>
-            <Grid container spacing={2}>
-              <Grid item lg={3} md={3} sm={12} xs={12}>
+            <Row gutter={[16, 16]}>
+              <Col xl={6} lg={6} sm={24} xs={24}>
                 <SelectBox
                   size="small"
                   label="Director Type"
@@ -926,8 +925,8 @@ const ViewWriteOffs = () => {
                   name="DirectorTypeID"
                   disable
                 />
-              </Grid>
-              <Grid item lg={3} md={3} sm={12} xs={12}>
+              </Col>
+              <Col xl={6} lg={6} sm={24} xs={24}>
                 <TextField
                   size="small"
                   disable
@@ -937,8 +936,8 @@ const ViewWriteOffs = () => {
                   textLength={300}
                   name="DirectorName"
                 />
-              </Grid>
-              <Grid item lg={3} md={3} sm={12} xs={12}>
+              </Col>
+              <Col xl={6} lg={6} sm={24} xs={24}>
                 <TextField
                   size="small"
                   label="CNIC"
@@ -948,8 +947,8 @@ const ViewWriteOffs = () => {
                   name="CNIC"
                   disable
                 />
-              </Grid>
-              <Grid item lg={3} md={3} sm={12} xs={12}>
+              </Col>
+              <Col xl={6} lg={6} sm={24} xs={24}>
                 <TextField
                   size="small"
                   label="Father / Husband Name"
@@ -959,8 +958,8 @@ const ViewWriteOffs = () => {
                   name="FatherHusband"
                   disable
                 />
-              </Grid>
-              <Grid item lg={12} md={12} sm={12} xs={12} align="center">
+              </Col>
+              <Col xl={24} lg={24} sm={24} xs={24} align="center">
                 <TextField
                   multiline
                   rows={4}
@@ -970,8 +969,8 @@ const ViewWriteOffs = () => {
                   name="Address"
                   disable
                 />
-              </Grid>
-            </Grid>
+              </Col>
+            </Row>
           </Paper>
         ))}
     </>

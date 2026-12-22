@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from "react";
+import { PlusOutlined as AddIcon } from "@ant-design/icons";
 import { Input, Typography, Space } from "antd";
-import { Grid, Box, Container } from "@material-ui/core";
 import { useDispatch, useSelector } from "react-redux";
-import MultiStep from "../../../../../Components/Elements/MultiStep/multi-step";
-import AddIcon from "@material-ui/icons/Add";
 import {
   saveUserBySecurityAdmin,
   rejectUserBySecurityAdmin,
@@ -29,6 +27,7 @@ import {
   Checkbox,
   FancyBox,
 } from "../../../../../Components/Elements";
+import { Row, Col } from "antd";
 const CreateEditRoles = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
@@ -324,17 +323,17 @@ const CreateEditRoles = () => {
   return (
     <>
       <Title level={3}>Create User</Title>
-      <Grid container spacing={1}>
+      <Row className="mui-spacing-1" gutter={[8, 0]}>
         <div className={styles["tableMarign"]} />
-        <Grid item md={12} lg={12} sm={12}>
+        <Col lg={24} xl={24} sm={24}>
           <Table
             rows={rows}
             columns={columns}
             pagination={false}
             scroll={{ x: "max-content" }}
           />
-        </Grid>
-      </Grid>
+        </Col>
+      </Row>
       {console.log(actions.add)}
       {/* modal starts here */}
       <Modal
@@ -351,11 +350,11 @@ const CreateEditRoles = () => {
         {actions.add && (
           <>
             <Title level={5}>Are you sure you want to creat new user</Title>
-            <Grid container spacing={1}>
-              <Grid item md={4} lg={4} sm={12}></Grid>
-              <Grid item md={8} lg={8} sm={12}>
-                <Box className={styles["boxdisplay"]}>
-                  <Box width={2 / 6}>
+            <Row className="mui-spacing-1" gutter={[8, 0]}>
+              <Col lg={8} xl={8} sm={24}></Col>
+              <Col lg={16} xl={16} sm={24}>
+                <div className={styles["boxdisplay"]}>
+                  <div style={{ width: "33.3333%" }}>
                     <Button
                       applyClass="buttonPrimary3"
                       text="Proceed"
@@ -363,24 +362,24 @@ const CreateEditRoles = () => {
                       click={createUser}
                     />
                     {console.log()}
-                  </Box>
+                  </div>
                   <div className={styles["marginover"]} />
-                  <Box width={2 / 6}>
+                  <div style={{ width: "33.3333%" }}>
                     <Button
                       applyClass="btnBorderStyledRed"
                       text="discard"
                       icon={<i className="icon-close icon-size-one"></i>}
                       click={handleCancel}
                     />
-                  </Box>
-                </Box>
-              </Grid>
-            </Grid>
+                  </div>
+                </div>
+              </Col>
+            </Row>
           </>
         )}
         {actions.edit && (
           <>
-            <Box className={styles["addbox"]}>
+            <div className={styles["addbox"]}>
               <p
                 className={`${"m-0"} ${styles["color"]}`}
                 // style={{ color: "#b27706" }}
@@ -396,12 +395,12 @@ const CreateEditRoles = () => {
                 fullWidth
                 name="Comments"
               />
-            </Box>
-            <Grid container spacing={1}>
-              <Grid item md={4} lg={4} sm={12}></Grid>
-              <Grid item md={8} lg={8} sm={12}>
-                <Box className={styles["boxdisplay"]}>
-                  <Box width={2 / 6}>
+            </div>
+            <Row className="mui-spacing-1" gutter={[8, 0]}>
+              <Col lg={8} xl={8} sm={24}></Col>
+              <Col lg={16} xl={16} sm={24}>
+                <div className={styles["boxdisplay"]}>
+                  <div style={{ width: "33.3333%" }}>
                     <Button
                       applyClass="buttonPrimary3"
                       text="Proceed "
@@ -409,9 +408,9 @@ const CreateEditRoles = () => {
                       click={rejectUser}
                       disableBtn={btnDisabled}
                     />
-                  </Box>
+                  </div>
                   <div className={styles["marginover"]} />
-                  <Box width={2 / 6}>
+                  <div style={{ width: "33.3333%" }}>
                     <Button
                       applyClass="btnBorderStyledRed"
                       text="discard "
@@ -420,10 +419,10 @@ const CreateEditRoles = () => {
                       click={handleCancel}
                       // disableBtn={btnDisabled}
                     />
-                  </Box>
-                </Box>
-              </Grid>
-            </Grid>
+                  </div>
+                </div>
+              </Col>
+            </Row>
           </>
         )}
       </Modal>
