@@ -1,18 +1,12 @@
 import React from "react";
 import { Space } from "antd";
+import styles from "../GroupedButtons/grouped.module.css";
 import Button from "../Button/button";
-import styles from "./grouped.module.css";
 
 const GroupedButtons = ({ data }) => {
   return (
     <>
-      <div
-        className={styles["groupedBtn"]}
-        // display="flex"
-        // alignItems="center"
-        // style={{ width: "100%!important" }}
-        // justifyContent="center"
-      >
+      <div className={styles["groupedbtnwidth"]} style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
         <Space>
           <Button
             applyClass={data.primaryButton.class}
@@ -23,15 +17,19 @@ const GroupedButtons = ({ data }) => {
             endIcon={data.primaryButton.endIcon}
             disableBtn={data.primaryButton.disable}
           />
-          <Button
-            applyClass={data.secondaryButton.class}
-            text={data.secondaryButton.text}
-            click={data.secondaryButton.click}
-            size={data.secondaryButton.size}
-            icon={data.secondaryButton.icon}
-            endIcon={data.secondaryButton.endIcon}
-            disableBtn={data.secondaryButton.disable}
-          />
+          {/* pages pass secondaryButton: { text: "" } for a single-button
+              dialog (e.g. status history's Ok); don't draw an empty button */}
+          {data.secondaryButton.text || data.secondaryButton.icon ? (
+            <Button
+              applyClass={data.secondaryButton.class}
+              text={data.secondaryButton.text}
+              click={data.secondaryButton.click}
+              size={data.secondaryButton.size}
+              icon={data.secondaryButton.icon}
+              endIcon={data.secondaryButton.endIcon}
+              disableBtn={data.secondaryButton.disable}
+            />
+          ) : null}
         </Space>
       </div>
     </>

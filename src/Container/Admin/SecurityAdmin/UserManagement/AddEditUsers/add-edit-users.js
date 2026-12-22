@@ -1001,7 +1001,7 @@ const AddEditUsers = () => {
               <Button
                 text="Reset"
                 icon={<Restore />}
-                applyClass="btnSecondarySolid2"
+                applyClass="btnSecondarySolidReset"
                 size="small"
                 click={resetData}
               />
@@ -1063,7 +1063,6 @@ const AddEditUsers = () => {
               label="Email"
               fullWidth
               value={classificationofAdvance.email}
-              disabled={true}
             />
             <div className={styles["editboxMarin"]} />
             <Row className="mui-spacing-2" gutter={[16, 0]}>

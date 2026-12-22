@@ -1,11 +1,14 @@
 /* Edit USER */
 
+/* NBA_MAIN's buttons are wider than the old 100px slots, so the slots now
+   size to their button and sit 10px apart */
 .boxdisplay {
   display: flex;
+  gap: 10px;
 }
 
 .boxWidth {
-  width: 100px !important;
+  width: auto !important;
 }
 
 .tableMarign {

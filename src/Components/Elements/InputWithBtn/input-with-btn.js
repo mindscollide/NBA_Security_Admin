@@ -23,35 +23,39 @@ const InputWithBtn = ({
   value,
   name,
   disable,
+  classpas,
   isUpperCase,
   type,
   size,
 }) => {
   return (
-    <div className={styles["Boxinput"]}>
+    // one pill-shaped control: field + attached button (styles.attachedBar)
+    <div className={styles.attachedBar} style={{ display: "flex" }}>
       {/* flex:1 so the input fills all space the Button doesn't need */}
       <div style={{ flex: 1 }}>
         <TextField
           placeholder={placeholder ? placeholder : null}
+          classpass={classpas}
           type={type ? type : null}
           isUpperCase={isUpperCase}
+          disable={disable ? true : false}
           ref={ref}
           name={name}
           value={value}
           change={onchange}
           helper={helperText}
+          size={textFieldSize}
           label={label}
           fullWidth={fullWidth}
           error={error && error}
           textLength={textLength}
           required={required}
-          size={textFieldSize}
-          shrink
         />
       </div>
       <Button
         onClick={click}
         size="large"
+        disabled={disable ? true : false}
         type="primary"
         className={styles[`${applyClass}`]}
       >

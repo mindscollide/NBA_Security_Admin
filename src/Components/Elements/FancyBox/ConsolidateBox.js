@@ -16,11 +16,7 @@ const ConsolidateBox = ({
 }) => {
   const isDisable = disable && styles.disable;
   return (
-    <Row
-      gutter={[16, 0]}
-      // style={{ backgroundColor: "#e7f5f4", padding: "1%" }}
-      className={`mui-spacing-2 ${styles["gridStyle"]}`}
-    >
+    <Row gutter={[16, 16]} className={styles["grid"]}>
       <Col xl={8} lg={8} sm={24}>
         <div className={styles.sectionConsolidated}>
           <div className={styles.box}>
@@ -41,10 +37,11 @@ const ConsolidateBox = ({
                 }
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
                 required
               />
-              <div className={styles["contentbox"]}/>
+              <div className={styles["topmargin"]}/>
               <FormattedInputs
                 name={"ABNSOutstandingNominal"}
                 label={"Outstanding Nominated (Debited Mark-up)"}
@@ -60,10 +57,11 @@ const ConsolidateBox = ({
                     
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
                 required
               />
-              <div className={styles["contentbox"]}/>
+              <div className={styles["topmargin"]}/>
               <FormattedInputs
                 name={"ABNSOutstandingNonAccural"}
                 value={
@@ -82,8 +80,8 @@ const ConsolidateBox = ({
                 className={styles["formattedMargin"]}
                 required
               />
-              <div className={styles["contentbox"]}/>
-              <div className={styles["boxDisplay"]}>
+              <div className={styles["topmargin"]}/>
+              <div style={{ display: "flex" }}>
                 <Space>
                   <FormattedInputs
                     value={
@@ -118,12 +116,13 @@ const ConsolidateBox = ({
                         
                     fullWidth
                     numLength={15}
+                    // margin="3px 0px 3px 0px"
                     className={styles["formattedMargin"]}
                     required
                   />
                 </Space>
               </div>
-              <div  className={styles["contentbox"]}/>
+              <div className={styles["topmargin"]}/>
               <FormattedInputs
                 name={"ABNSTotal"}
                 label={"Total"}
@@ -133,6 +132,7 @@ const ConsolidateBox = ({
                 value={ABNSTotal}
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
               />
             </div>
@@ -159,10 +159,11 @@ const ConsolidateBox = ({
                     
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
                 required
               />
-              <div className={styles["contentbox"]}/>
+              <div className={styles["topmargin"]}/>
               <FormattedInputs
                 value={
                   state
@@ -178,10 +179,11 @@ const ConsolidateBox = ({
                     
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
                 required
               />
-              <div className={styles["contentbox"]}/>
+              <div className={styles["topmargin"]}/>
               <FormattedInputs
                 value={
                   state
@@ -197,11 +199,12 @@ const ConsolidateBox = ({
                     
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
                 required
               />
-              <div className={styles["contentbox"]}/>
-              <div className={styles["boxDisplay"]}>
+              <div className={styles["topmargin"]}/>
+              <div style={{ display: "flex" }}>
                 <Space>
                   <FormattedInputs
                     value={
@@ -218,6 +221,7 @@ const ConsolidateBox = ({
                         
                     fullWidth
                     numLength={15}
+                    // margin="3px 0px 3px 0px"
                     className={styles["formattedMargin"]}
                     required
                   />
@@ -236,12 +240,13 @@ const ConsolidateBox = ({
                         
                     fullWidth
                     numLength={15}
+                    // margin="3px 0px 3px 0px"
                     className={styles["formattedMargin"]}
                     required
                   />
                 </Space>
               </div>
-              <div className={styles["contentbox"]}/>
+              <div className={styles["topmargin"]}/>
               <FormattedInputs
                 value={APBSTotal}
                 name={"APBSTotal"}
@@ -251,6 +256,7 @@ const ConsolidateBox = ({
                 placeholder="Total"
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
               />
             </div>
@@ -277,10 +283,11 @@ const ConsolidateBox = ({
                     
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
                 required
               />
-              <div className={styles["contentbox"]}/>
+              <div className={styles["topmargin"]}/>
               <FormattedInputs
                 name={"FRANominated"}
                 label={"Nominated"}
@@ -296,10 +303,11 @@ const ConsolidateBox = ({
                     
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
                 required
               />
-              <div className={styles["contentbox"]}/>
+              <div className={styles["topmargin"]}/>
               <FormattedInputs
                 value={
                   state
@@ -315,11 +323,12 @@ const ConsolidateBox = ({
                     
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
                 required
               />
-              <div className={styles["contentbox"]}/>
-              <div className={styles["boxDisplay"]}>
+              <div className={styles["topmargin"]}/>
+              <div style={{ display: "flex" }}>
                 <Space>
                   <FormattedInputs
                     name={"FRAOtherCharges"}
@@ -336,10 +345,11 @@ const ConsolidateBox = ({
                         
                     fullWidth
                     numLength={15}
+                    // margin="3px 0px 3px 0px"
                     className={styles["formattedMargin"]}
                     required
                   />
-                  <div className={styles["contentbox"]}/>
+                  <div className={styles["topmargin"]}/>
                   <FormattedInputs
                     name={"FRAPenalInterest"}
                     label={"Penal Interest"}
@@ -355,12 +365,13 @@ const ConsolidateBox = ({
                         
                     fullWidth
                     numLength={15}
+                    // margin="3px 0px 3px 0px"
                     className={styles["formattedMargin"]}
                     required
                   />
                 </Space>
               </div>
-              <div className={styles["contentbox"]}/>
+              <div className={styles["topmargin"]}/>
               <FormattedInputs
                 value={FRATotal}
                 name={"FRATotal"}
@@ -370,6 +381,7 @@ const ConsolidateBox = ({
                 placeholder="Total"
                 fullWidth
                 numLength={15}
+                // margin="3px 0px 3px 0px"
                 className={styles["formattedMargin"]}
               />
             </div>

@@ -1,7 +1,6 @@
 import * as React from "react";
 import { Input } from "antd";
 import { NumericFormat } from "react-number-format";
-import styles from "./formated.module.css";
 import fieldStyles from "../field.module.css";
 
 export const NumberFormatCustom = React.forwardRef(function NumberFormatCustom(
@@ -50,14 +49,19 @@ export const FormattedInputs = ({
   fullWidth,
   placeholder,
   onblur,
+  autoComplete,
+  tabindex,
 }) => {
+  // `label` is a caption above the field, like the <label><b>…</b></label>
+  // captions NBA pages put above their other fields (so the fields line up);
+  // `Label` is the floating chip on the field's border.
   return (
     <>
       {label ? (
-        <b className={styles["labelfont"]}>
+        <label className={fieldStyles.caption}>
           {label}
-          {required ? <i className={styles["requiredfont"]}>*</i> : null}
-        </b>
+          {required ? <span className={fieldStyles.required}> *</span> : null}
+        </label>
       ) : null}
       <div className={fieldStyles.wrapper}>
         {Label ? (
@@ -76,6 +80,7 @@ export const FormattedInputs = ({
           thousandSeparator={true}
           // fixedDecimalScale={true}
           decimalScale={2}
+          tabIndex={tabindex}
           onBlur={onblur}
           placeholder={placeholder}
           value={value === null ? "" : value}
@@ -85,6 +90,7 @@ export const FormattedInputs = ({
           id="formatted-numberformat-input"
           minLength={minLength}
           required={required}
+          autoComplete={autoComplete}
           style={{ width: fullWidth ? "100%" : undefined }}
           onValueChange={(values, sourceInfo) => {
             // Only user typing should reach the page's handler, as under

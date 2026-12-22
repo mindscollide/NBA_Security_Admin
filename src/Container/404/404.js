@@ -1,24 +1,27 @@
 import React from "react";
-import styles from "./Error.module.css";
+import styles from "./ErrorPage.module.css";
 
 const NotFound = () => (
   <div className="user-select">
-        <div className="user-select-content-container NotFound-PAGE">
+        <div classNanme="user-select-content-container NotFound-PAGE">
           <div 
-          className={`${"heading-main h-xl fw-bold "} ${styles["ErrorHeight"]}`} 
-          // style={{
+          className={styles["ErrorHeight"]}
+          // className="heading-main h-xl fw-bold " style={{
           //   textAlign: "center",
           //   marginTop: "100px"
           // }}
           >
-              <p className={`${"p-0"} ${styles["Errorfont"]}`} 
-              // style = {
+              <p 
+              className={styles["ErorPage_title"]}
+              // className="p-0" style = {
               //   {fontSize: "44px",
               //   margin: "0",
               //   fontWeight: "bold"}}
+                
                 >Error 404</p>
-              <p className={`${"p-0"} ${styles["ErrorClr"]}`} 
-              // style = {
+              <p 
+              className={styles["ErrorText"]}
+              // className="p-0" style = {
               //   {fontSize: "21px",
               //   color: "#000"}}
                 >This page could not be found</p>

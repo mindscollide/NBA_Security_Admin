@@ -1,20 +1,14 @@
 import React from "react";
 import { Select } from "antd";
 
-const SelectWithSearch = ({
-  optionGroup,
-  placeholder,
-  data,
-  givenWidth,
-  size,
-}) => {
+const SelectWithSearch = ({ optionGroup, placeholder, data, givenWidth, size }) => {
   const { Option, OptGroup } = Select;
 
   return (
     <Select
-      size={size}
-      //  style={{width:givenWidth}}
-      width={givenWidth}
+    size={size}
+    //  style={{width:givenWidth}}
+     width={givenWidth}
       showSearch
       placeholder={placeholder}
       optionFilterProp="children"

@@ -2,7 +2,13 @@ import React, { useEffect, useState } from "react";
 import styles from "./style.module.css";
 import { Input, Typography } from "antd";
 import { UserOutlined } from "@ant-design/icons";
-import { Button, InputWithBtn, Loader } from "../../../Components/Elements";
+import {
+  Button,
+  InputWithBtn,
+  Loader,
+  AuthLayout,
+} from "../../../Components/Elements";
+import { APP_NAME } from "../../../Common/app-name";
 import { useDispatch, useSelector } from "react-redux";
 import ErrorBar from "./ErrorBar/error-bar";
 import TextField from "../../../Components/Elements/InputFields/TextField/text-field";
@@ -14,7 +20,6 @@ import {
 } from "../../../Common/Functions/validations";
 
 import { Row, Col } from "antd";
-import MaxWidthContainer from "../../../Components/Elements/MaxWidthContainer/max-width-container";
 // import ripple from "../../../assets/images/ripple"
 
 const SignUp = () => {
@@ -257,199 +262,168 @@ const SignUp = () => {
       click: () => window.history.back(),
     },
   };
+  // NBA_MAIN's sign-up look (AuthLayout + its form styles). This page stays
+  // a local-only mock-up: nothing is sent to the server, and the login page
+  // has no link to it (sign-up requests are made in NBA_MAIN).
   return (
-    <MaxWidthContainer>
-      <div
-        // display="flex" style={{ height: "100vh" }}
-        className={styles["Boxdisp"]}
-      >
-        <Row
-          className="mui-spacing-5"
-          gutter={[40, 0]}
-          // MUI's Grid container was 100% + spacing wide inside this flex box
-          style={{ width: "calc(100% + 40px)" }}
-        >
-          <Col xl={12} lg={12} sm={24}></Col>
-          <Col xl={12} lg={12} sm={24} align="right">
-            <div className={styles.loginBody}>
-              <Title
-                level={3}
-                // style={{ color: "white", textAlign: "center", marginTop: 10 }}
-                className={styles["signUpTitle"]}
-              >
-                Sign Up Request
-              </Title>
+    <>
+      <AuthLayout mode="signup">
+        <div className={styles.signupForm}>
+          <h1 className={styles.formTitle}>{APP_NAME}</h1>
+          <h1 className={styles.formTitle}>Sign Up Request</h1>
+          <p className={styles.formSubtitle}>Enter your email address</p>
 
-              <div className={styles["marTop"]} />
-
-              {/* first step code */}
-              {!credentials.completed && (
-                <>
-                  <InputWithBtn
-                    onchange={setFieldsHandler}
-                    placeholder="Enter Email Address"
-                    size="medium"
-                    type="email"
-                    fullWidth
-                    name="emailAddress"
-                    textFieldSize="small"
-                    applyClass="next"
-                    click={() => checkValidity("verify-email")}
-                    value={credentials.emailAddress.content}
-                    icon={
-                      credentials.emailAddress.isError === false ? (
-                        <i className="icon-check  icon-size-one"></i>
-                      ) : (
-                        <i className="icon-arrow-right icon-size-one"></i>
-                      )
-                    }
-                  />
-                  {/* ErrorBar of Email */}
-                  {credentials.emailAddress.isFail && (
-                    <ErrorBar errorText="This is a error" />
-                  )}
-
-                  {!credentials.emailAddress.isError && (
-                    <>
-                      {" "}
-                      <div className={styles["mmargintp"]} />
-                      <InputWithBtn
-                        placeholder="Enter Password"
-                        onchange={setFieldsHandler}
-                        value={credentials.password.content}
-                        size="medium"
-                        type="password"
-                        name="password"
-                        fullWidth
-                        textFieldSize="small"
-                        click={() => checkValidity("verify-password")}
-                        applyClass="next"
-                        icon={
-                          credentials.password.isError === false ? (
-                            <i className="icon-check  icon-size-one"></i>
-                          ) : (
-                            <i className="icon-arrow-right icon-size-one"></i>
-                          )
-                        }
-                      />
-                    </>
-                  )}
-                  {/* ErrorBar of Email */}
-                  {credentials.password.isFail && (
-                    <ErrorBar errorText="This is a error" />
-                  )}
-                </>
+          {/* first step code */}
+          {!credentials.completed && (
+            <>
+              <InputWithBtn
+                onchange={setFieldsHandler}
+                placeholder="Enter Email Address"
+                size="medium"
+                type="email"
+                fullWidth
+                name="emailAddress"
+                textFieldSize="small"
+                applyClass="next"
+                click={() => checkValidity("verify-email")}
+                value={credentials.emailAddress.content}
+                icon={
+                  credentials.emailAddress.isError === false ? (
+                    <i className="icon-check  icon-size-one"></i>
+                  ) : (
+                    <i className="icon-arrow-right icon-size-one"></i>
+                  )
+                }
+              />
+              {/* ErrorBar of Email */}
+              {credentials.emailAddress.isFail && (
+                <ErrorBar errorText="This is a error" />
               )}
-              {/* second step component  */}
-              {!credentials.emailAddress.isError &&
-              !credentials.password.isError ? (
-                <Row className="mui-spacing-5" gutter={[40, 0]} align="left">
-                  <Col lg={12} xl={12}>
-                    <label className={styles.lable}>Email</label>
-                    <TextField
-                      size="small"
-                      placeholder="Enter Email"
-                      disable
-                      value={bio.email.content}
-                    />
-                    {/* <ErrorBar errorText="" /> */}
-                  </Col>
-                  <Col lg={12} xl={12}>
-                    <label className={styles.lable}>Username</label>
-                    <TextField
-                      size="small"
-                      placeholder="Enter User Name"
-                      disable
-                      value={bio.userName.content}
-                    />
-                    {/* <ErrorBar errorText="" /> */}
-                  </Col>
 
-                  <div className={styles["martp"]} />
-
-                  <Col lg={12} xl={12}>
-                    <label className={styles.lable}>First Name</label>
-                    <TextField
-                      size="small"
-                      placeholder="Enter First Name"
-                      name="firstName"
-                      change={setFieldsHandler}
-                      value={bio.firstName.content}
-                    />
-
-                    {bio.firstName.isError && (
-                      <ErrorBar errorText={bio.firstName.errorMessage} />
-                    )}
-                  </Col>
-                  <Col lg={12} xl={12}>
-                    <label className={styles.lable}>Last Name</label>
-                    <TextField
-                      size="small"
-                      placeholder="Enter Last Name"
-                      name="lastName"
-                      change={setFieldsHandler}
-                      value={bio.lastName.content}
-                    />
-                    {bio.lastName.isError && (
-                      <ErrorBar errorText={bio.lastName.errorMessage} />
-                    )}
-                  </Col>
-                  <div className={styles["martp"]} />
-                  <Col lg={24} xl={24}>
-                    <label className={styles.lable}>Personal Number</label>
-                    <TextField
-                      size="small"
-                      placeholder="Enter Personal Mobile Number"
-                      fullWidth
-                      name="personalNumber"
-                      change={setFieldsHandler}
-                      value={bio.personalNumber.content}
-                    />
-                    {bio.personalNumber.isError && (
-                      <ErrorBar errorText={bio.personalNumber.errorMessage} />
-                    )}
-                  </Col>
-                  <div className={styles["martp"]} />
-                  <Col lg={12} xl={12}>
-                    <label className={styles.lable}>Department</label>
-                    <Select
-                      required
-                      placeholder="Select"
-                      change={setFieldsHandler}
-                      value={bio.departments.content}
-                      name="departments"
-                    />
-                    {bio.departments.isError && (
-                      <ErrorBar errorText={bio.departments.errorMessage} />
-                    )}
-                  </Col>
-                  <Col lg={12} xl={12}>
-                    <label className={styles.lable}>Role</label>
-                    <Select
-                      required
-                      placeholder="Select"
-                      change={setFieldsHandler}
-                      value={bio.roles.content}
-                      name="roles"
-                    />
-                    {bio.roles.isError && (
-                      <ErrorBar errorText={bio.roles.errorMessage} />
-                    )}
-                  </Col>
-                  <Col lg={24} xl={24} align="center">
-                    <div className={styles["martp"]} />
-                    <GroupedButtons data={buttonProps} />
-                  </Col>
-                </Row>
-              ) : null}
-            </div>
-          </Col>
-        </Row>
-      </div>
-      {/* <Notification setOpen={setOpen} open={open.open} message={open.message} /> */}
+              {!credentials.emailAddress.isError && (
+                <InputWithBtn
+                  placeholder="Enter Password"
+                  onchange={setFieldsHandler}
+                  value={credentials.password.content}
+                  size="medium"
+                  type="password"
+                  name="password"
+                  fullWidth
+                  textFieldSize="small"
+                  click={() => checkValidity("verify-password")}
+                  applyClass="next"
+                  icon={
+                    credentials.password.isError === false ? (
+                      <i className="icon-check  icon-size-one"></i>
+                    ) : (
+                      <i className="icon-arrow-right icon-size-one"></i>
+                    )
+                  }
+                />
+              )}
+              {/* ErrorBar of Password */}
+              {credentials.password.isFail && (
+                <ErrorBar errorText="This is a error" />
+              )}
+            </>
+          )}
+          {/* second step component  */}
+          {!credentials.emailAddress.isError &&
+          !credentials.password.isError ? (
+            <Row gutter={[10, 14]}>
+              <Col md={12} lg={12} span={24}>
+                <label className={styles.lableNotRequired}>Email</label>
+                <TextField
+                  size="small"
+                  placeholder="Enter Email"
+                  disable
+                  value={bio.email.content}
+                />
+              </Col>
+              <Col md={12} lg={12} span={24}>
+                <label className={styles.lableNotRequired}>Username</label>
+                <TextField
+                  size="small"
+                  placeholder="Enter User Name"
+                  disable
+                  value={bio.userName.content}
+                />
+              </Col>
+              <Col md={12} lg={12} span={24}>
+                <label className={styles.lable}>First Name</label>
+                <TextField
+                  size="small"
+                  placeholder="Enter First Name"
+                  name="firstName"
+                  change={setFieldsHandler}
+                  value={bio.firstName.content}
+                />
+                {bio.firstName.isError && (
+                  <ErrorBar errorText={bio.firstName.errorMessage} />
+                )}
+              </Col>
+              <Col md={12} lg={12} span={24}>
+                <label className={styles.lable}>Last Name</label>
+                <TextField
+                  size="small"
+                  placeholder="Enter Last Name"
+                  name="lastName"
+                  change={setFieldsHandler}
+                  value={bio.lastName.content}
+                />
+                {bio.lastName.isError && (
+                  <ErrorBar errorText={bio.lastName.errorMessage} />
+                )}
+              </Col>
+              <Col span={24}>
+                <label className={styles.lable}>Personal Number</label>
+                <TextField
+                  size="small"
+                  placeholder="Enter Personal Mobile Number"
+                  fullWidth
+                  name="personalNumber"
+                  change={setFieldsHandler}
+                  value={bio.personalNumber.content}
+                />
+                {bio.personalNumber.isError && (
+                  <ErrorBar errorText={bio.personalNumber.errorMessage} />
+                )}
+              </Col>
+              <Col md={12} lg={12} span={24}>
+                <label className={styles.lable}>Department</label>
+                <Select
+                  required
+                  placeholder="Select"
+                  change={setFieldsHandler}
+                  value={bio.departments.content}
+                  name="departments"
+                />
+                {bio.departments.isError && (
+                  <ErrorBar errorText={bio.departments.errorMessage} />
+                )}
+              </Col>
+              <Col md={12} lg={12} span={24}>
+                <label className={styles.lable}>Role</label>
+                <Select
+                  required
+                  placeholder="Select"
+                  change={setFieldsHandler}
+                  value={bio.roles.content}
+                  name="roles"
+                />
+                {bio.roles.isError && (
+                  <ErrorBar errorText={bio.roles.errorMessage} />
+                )}
+              </Col>
+              <Col span={24} align="center">
+                <GroupedButtons data={buttonProps} />
+              </Col>
+            </Row>
+          ) : null}
+        </div>
+      </AuthLayout>
       {auth.Loading ? <Loader /> : null}
-    </MaxWidthContainer>
-    
+    </>
   );
 };
 
