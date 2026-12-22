@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { Grid, Box } from "@material-ui/core";
 import { Typography, Space } from "antd";
-import AddIcon from "@material-ui/icons/Add";
+import { PlusOutlined as AddIcon } from "@ant-design/icons";
 import { DownloadOutlined } from "@ant-design/icons";
-import Search from "@material-ui/icons/Search";
-import Edit from "@material-ui/icons/Edit";
-import Restore from "@material-ui/icons/Restore";
+import { SearchOutlined as Search } from "@ant-design/icons";
+import { EditOutlined as Edit } from "@ant-design/icons";
+import { HistoryOutlined as Restore } from "@ant-design/icons";
 import styles from "../UserAudit/user.module.css";
 import {
-  CheckBox,
   SelectBox,
   Button,
   Table,
@@ -20,6 +18,7 @@ import {
 } from "../../../../Components/Elements";
 import { useDispatch, useSelector } from "react-redux";
 
+import { Row, Col } from "antd";
 const UserAudit = () => {
   const { Title, Text } = Typography;
   const dispatch = useDispatch();
@@ -136,8 +135,8 @@ const UserAudit = () => {
   return (
     <>
       <Title level={3}>User Audit</Title>
-      <Grid container spacing={1}>
-        <Grid item lg={3} md={3} sm={12}>
+      <Row gutter={[8, 8]}>
+        <Col xl={6} lg={6} sm={24}>
           <TextField
             name={"WofCode"}
             fullWidth
@@ -146,8 +145,8 @@ const UserAudit = () => {
             change={handleChange}
             value={State.ApprovalFlowName}
           />
-        </Grid>
-        <Grid item lg={3} md={3} sm={12}>
+        </Col>
+        <Col xl={6} lg={6} sm={24}>
           <SelectBox
             label="Select Action"
             // change={handleUser}
@@ -155,8 +154,8 @@ const UserAudit = () => {
             value={letterStatus}
             propertyName={"Fullname"}
           />
-        </Grid>
-        <Grid item lg={3} md={3} sm={12}>
+        </Col>
+        <Col xl={6} lg={6} sm={24}>
           <TextField
             fullWidth
             name={"ActionBy"}
@@ -165,9 +164,9 @@ const UserAudit = () => {
             change={handleChange}
             value={State.ApprovalFlowDescription}
           />
-        </Grid>
+        </Col>
 
-        <Grid item lg={3} md={3} sm={12}>
+        <Col xl={6} lg={6} sm={24}>
           <StartToEndDate
             // change={datehandler}
             label={"Action On"}
@@ -177,8 +176,8 @@ const UserAudit = () => {
             // endvalue={form.DateTO!==null && form.DateFrom!=="" ?DateDisplayFormat(form.DateTO):''}
             DateRange={true}
           />
-        </Grid>
-        <Grid item md={12} lg={12} sm={12} align="center">
+        </Col>
+        <Col lg={24} xl={24} sm={24} align="center">
           <Space>
             <Button
               text="Search"
@@ -194,11 +193,11 @@ const UserAudit = () => {
               size="small"
             />
           </Space>
-        </Grid>
-        <Grid className={styles["userTop"]} item lg={12} md={11} sm={12}>
+        </Col>
+        <Col className={styles["userTop"]} xl={24} lg={22} sm={24}>
           <Title level={3}>User Status</Title>
-        </Grid>
-        <Grid item lg={12} md={12} sm={12} align="center">
+        </Col>
+        <Col xl={24} lg={24} sm={24} align="center">
           <Space>
             <Button
               text="Download User Status"
@@ -208,8 +207,8 @@ const UserAudit = () => {
               ghost
             />
           </Space>
-        </Grid>
-      </Grid>
+        </Col>
+      </Row>
       <Notification setOpen={setOpen} open={open.flag} message={open.message} />
     </>
   );

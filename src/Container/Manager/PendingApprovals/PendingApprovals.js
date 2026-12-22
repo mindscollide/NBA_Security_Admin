@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Grid, Box } from "@material-ui/core";
 import { useDispatch, useSelector } from "react-redux";
-import Highlighter from 'react-highlight-words';
 import { SearchOutlined } from '@ant-design/icons';
 import styles from "../PendingApprovals/pending.module.css";
 import {
@@ -28,7 +26,7 @@ import {
   FilterBar,
   Notification
 } from "../../../Components/Elements";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import {
   DateDisplayFormat,
   CommaFormter
@@ -36,10 +34,11 @@ import {
 import {  
   GetAdvanceClassification,
   } from "../../../store/actions/setup-forms-actions";
-  import Restore from "@material-ui/icons/Restore";
-  import Search from "@material-ui/icons/Search";
+import { Row, Col } from "antd";
+  import { HistoryOutlined as Restore } from "@ant-design/icons";
+  import { SearchOutlined as Search } from "@ant-design/icons";
 const PendingApprovals = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const [SearchTerm, setSearchTerm] = useState("");
   const Details = JSON.parse(localStorage.getItem("UserDetails"));
   const state = useSelector((state) => state);
@@ -152,7 +151,7 @@ const PendingApprovals = () => {
   const View = (e, value) => {
     localStorage.setItem("wofCustomerMasterID", JSON.stringify(value));
     dispatch(enableGoBack());
-    history.push("/Wof/Manager/ViewWriteOff");
+    navigate("/Wof/Manager/ViewWriteOff");
   };
   const buttonProps = {
     primaryButton: {
@@ -454,17 +453,17 @@ const PendingApprovals = () => {
       {/* >>>>>>>>>>>>>>>>>>>Row 01<<<<<<<<<<<<<<<<<<<<< */}
       <Notification setOpen={setOpen} open={open.open} message={open.message} />
       <Title level={2}>Pending Approvals</Title>
-      <Grid container spacing={2}>
+      <Row gutter={[16, 16]}>
         {/* 1.1 */}
-        <Grid item lg={3} md={3} sm={12} xs={12}>
+        <Col xl={6} lg={6} sm={24} xs={24}>
           <FilterBar
             Options={options}
             change={handleFilter}
             placeholder={"Filter by Duration"}
             defaultValue={options[4].title}
           />
-        </Grid>
-        <Grid item lg={5} md={5} sm={12} xs={12}>
+        </Col>
+        <Col xl={10} lg={10} sm={24} xs={24}>
         <TextField 
           fullWidth 
           label="Search"
@@ -473,8 +472,8 @@ const PendingApprovals = () => {
           value={SearchTerm}
           change={(e)=>setSearchTerm(e.target.value)}
            />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
          <Button
           text="Search"
           icon={<Search />}
@@ -482,8 +481,8 @@ const PendingApprovals = () => {
           size="small"
           click={()=>globalSearch(1)}
         />
-        </Grid>
-         <Grid item lg={2} md={2} sm={12}>
+        </Col>
+         <Col xl={4} lg={4} sm={24}>
         <Button
           text="Reset"
           icon={<Restore />}
@@ -491,18 +490,18 @@ const PendingApprovals = () => {
           size="small"
           click={()=>globalSearch(2)}
         />
-        </Grid>
+        </Col>
         <div className={styles["gridtop"]} />
         {/* Row 04 */}
-        <Grid item className={styles["tableTop"]} lg={12} md={12} sm={12}>
+        <Col className={styles["tableTop"]} xl={24} lg={24} sm={24}>
           <Table
             id={"table-to-xls"}
             rows={rows}
             columns={columns}
             scroll={{ x: "max-content" }}
           />
-        </Grid>
-      </Grid>
+        </Col>
+      </Row>
 
       <Modal
         closeModal={handleCancel}
@@ -510,7 +509,7 @@ const PendingApprovals = () => {
         width={700}
         modalTitle={<Title level={3}>Accept/Reject</Title>}
       >
-        <Box
+        <div
           // display="flex"
           // justifyContent="center"
           // style={{
@@ -520,7 +519,7 @@ const PendingApprovals = () => {
           // }}
           className={styles["Boxdisp"]}
         >
-          <Grid item lg={12} md={12} sm={12} xs={12}>
+          <Col xl={24} lg={24} sm={24} xs={24}>
             <SelectBox
               option={reason}
               propertyName={"title"}
@@ -530,9 +529,9 @@ const PendingApprovals = () => {
               value={selectedReason.Reason}
               name="Select Reason"
             />
-          </Grid>
-        </Box>
-        <Box
+          </Col>
+        </div>
+        <div
           // display="flex"
           // justifyContent="center"
           // style={{
@@ -540,10 +539,9 @@ const PendingApprovals = () => {
           //   paddingLeft: "20px",
           //   paddingRight: "20px",
           // }}
-
           className={styles["displayBox"]}
         >
-          <Grid item lg={12} md={12} sm={12} xs={12}>
+          <Col xl={24} lg={24} sm={24} xs={24}>
             <TextField
               multiline
               rows={6}
@@ -553,8 +551,8 @@ const PendingApprovals = () => {
               fullWidth
               required
             />
-          </Grid>
-        </Box>
+          </Col>
+        </div>
         <GroupedButtons data={buttonProps} />
       </Modal>
 

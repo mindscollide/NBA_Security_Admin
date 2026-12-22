@@ -1,10 +1,9 @@
 import React, { useState,useEffect } from "react";
-import { Grid, Box } from "@material-ui/core";
 import { Typography } from "antd";
-import AddIcon from "@material-ui/icons/Add";
-import Search from "@material-ui/icons/Search";
-import Edit from "@material-ui/icons/Edit";
-import Restore from "@material-ui/icons/Restore";
+import { PlusOutlined as AddIcon } from "@ant-design/icons";
+import { SearchOutlined as Search } from "@ant-design/icons";
+import { EditOutlined as Edit } from "@ant-design/icons";
+import { HistoryOutlined as Restore } from "@ant-design/icons";
 import styles from "../setup.module.css";
 import {
   Button,
@@ -22,6 +21,7 @@ import {
   DeleteWOFReason,
   SearchWOFReason,
   HideNotification} from '../../../../../store/actions/setup-forms-actions'
+import { Row, Col } from "antd";
 const ReasonOfWriteOff = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
@@ -188,14 +188,14 @@ const ReasonOfWriteOff = () => {
   return (
     <>
       <Title level={3}>Reason of Write Off</Title>
-      <Grid container spacing={1}>
-        <Grid item lg={6} md={6} sm={12}>
+      <Row gutter={[8, 8]}>
+        <Col xl={12} lg={12} sm={24}>
           <TextField fullWidth label="Enter Reason of Write Off"
            value={reasonOfWriteOff.Title}
            change={handleChange}
             size="small" required/>
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
         <Button
           text="Search"
           icon={<Search />}
@@ -203,8 +203,8 @@ const ReasonOfWriteOff = () => {
           size="small"
           click={()=>dispatch(SearchWOFReason(reasonOfWriteOff.Title))}
         />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
         <Button
           text="Reset"
           icon={<Restore />}
@@ -220,8 +220,8 @@ const ReasonOfWriteOff = () => {
             dispatch(GetWOFReason())
           }}
         />
-        </Grid>
-         <Grid item lg={2} md={2} sm={12}>
+        </Col>
+         <Col xl={4} lg={4} sm={24}>
           {actions.update? <Button
             text="Update"
             icon={<Edit />}
@@ -235,16 +235,16 @@ const ReasonOfWriteOff = () => {
           size="small"
           click={add}
         />}
-        </Grid>
-        <Grid className={styles["userTop"]} item lg={12} md={11} sm={12}>
+        </Col>
+        <Col className={styles["userTop"]} xl={24} lg={22} sm={24}>
         <Table rows={setupForms.WOFReasons} columns={columns}  scroll={{ x: 'max-content' }} />
-        </Grid>
-      </Grid>
+        </Col>
+      </Row>
       <Modal closeModal={handleCancel} modalState={isModalVisible} width={700}>
         {/* this data will be pass to modal when Add Brower btn will be clicked */}
         {actions.add && (
           <>
-            <Box
+            <div
               // display="flex"
               // justifyContent="center"
               // style={{ padding: "40px" }}
@@ -253,14 +253,14 @@ const ReasonOfWriteOff = () => {
               <Title level={3} align="center">
                 Are you sure you want to add Reason of Write Off
               </Title>
-            </Box>
+            </div>
             <GroupedButtons data={addButtonProps} />
           </>
         )}
         {/* this data will be pass to modal when delete icon btn in the table  will be clicked */}
         {actions.delete && (
           <>
-            <Box
+            <div
               // display="flex"
               // justifyContent="center"
               // style={{ padding: "40px" }}
@@ -270,7 +270,7 @@ const ReasonOfWriteOff = () => {
               <Title level={3} align="center">
                 Are you sure you want to delete this?
               </Title>
-            </Box>
+            </div>
             <GroupedButtons data={buttonProps} />
           </>
         )}

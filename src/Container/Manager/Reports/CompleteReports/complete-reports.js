@@ -1,4 +1,3 @@
-import { Box, Grid } from "@material-ui/core";
 import React, { useState, useEffect } from "react";
 import styles from "./style.module.css";
 import { Typography, Space, Radio } from "antd";
@@ -23,6 +22,7 @@ import {
 } from "../../.././../store/actions/reports_actions";
 import { columns } from "./data";
 import {DateDisplayFormat,DateSendingFormat,currentToOneYearBackDate,NumberFormater} from '../../../../Common/Functions/date-formatter'
+import { Row, Col } from "antd";
 const CompleteReports = () => {
   const structure = {
     DateFrom: "",
@@ -186,12 +186,12 @@ const CompleteReports = () => {
     <form onSubmit={(e)=>handleSubmit(e,submitType)}>
       <>
         <Paper padding="2">
-          <Grid container spacing={1}>
+          <Row gutter={[8, 8]}>
             {/* Row 01 */}
-            <Grid item lg={9} md={9} sm={12}>
+            <Col xl={18} lg={18} sm={24}>
               <Title level={3}>Complete Report</Title>
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} align="right">
+            </Col>
+            <Col xl={6} lg={6} sm={24} align="right">
               <Space>
                 <Button
                   type="submit"
@@ -203,19 +203,19 @@ const CompleteReports = () => {
               </Space>
               <br />
               <br />
-            </Grid>
+            </Col>
             <div 
             // style={{ marginTop: "8%" }} 
             className={styles["m-top"]}
             />
             {/* Row 2 */}
-            <Grid container spacing={1}>
-              <Grid item lg={4} md={4} sm={12}>
+            <Row gutter={[8, 8]}>
+              <Col xl={8} lg={8} sm={24}>
                 <label>
                   <b>Date</b>
                 </label>
                 <br />
-                <Box display="flex">
+                <div style={{ display: "flex" }}>
                   <StartToEndDate
                     change={datehandler}
                     width="100%!important"
@@ -224,14 +224,14 @@ const CompleteReports = () => {
                     endvalue={form.DateTO!==null && form.DateFrom!=="" ?DateDisplayFormat(form.DateTO):''}
                     DateRange={true}
                   />
-                </Box>
-              </Grid>
-              <Grid item lg={4} md={4} sm={12}>
+                </div>
+              </Col>
+              <Col xl={8} lg={8} sm={24}>
                 <label>
                   <b>Amount</b>
                 </label>
                 <br />
-                <Box display="flex">
+                <div style={{ display: "flex" }}>
                   <FormattedInputs
                     placeholder="From"
                     label={null}
@@ -252,9 +252,9 @@ const CompleteReports = () => {
                     value={form.AmountTo}
                     change={ammountFieldHandler}
                   />
-                </Box>
-              </Grid>
-              <Grid item lg={4} md={4} sm={12}>
+                </div>
+              </Col>
+              <Col xl={8} lg={8} sm={24}>
                 <label>
                   <b>MISYS Customer Code</b>
                 </label>
@@ -271,12 +271,12 @@ const CompleteReports = () => {
                   label={null}
                   size="small"
                 />
-              </Grid>
+              </Col>
               <div 
               // style={{ marginTop: "8%" }}
               className={styles["m-top"]} 
               />
-              <Grid item lg={3} md={3} sm={12}>
+              <Col xl={6} lg={6} sm={24}>
                 <label>
                   <b>Borrower NPL Code</b>
                 </label>
@@ -289,8 +289,8 @@ const CompleteReports = () => {
                   size="small"
                   fullWidth
                 />
-              </Grid>
-              <Grid item lg={3} md={3} sm={12}>
+              </Col>
+              <Col xl={6} lg={6} sm={24}>
                 <label>
                   <b>CNIC Number</b>
                 </label>
@@ -305,8 +305,8 @@ const CompleteReports = () => {
                   textLength={13}
                   minLength={13}
                 />
-              </Grid>
-              <Grid item lg={3} md={3} sm={12}>
+              </Col>
+              <Col xl={6} lg={6} sm={24}>
                 <label>
                   <b>Name of Sponsor / Owner</b>
                 </label>
@@ -319,8 +319,8 @@ const CompleteReports = () => {
                   label={null}
                   size="small"
                 />
-              </Grid>
-              <Grid item lg={3} md={3} sm={12}>
+              </Col>
+              <Col xl={6} lg={6} sm={24}>
                 <label>
                   <b>Classification of Advance</b>
                 </label>
@@ -333,11 +333,11 @@ const CompleteReports = () => {
                   propertyName={"title"}
                   option={setupForms.ClassificationOfAdvances}
                 />
-              </Grid>
-            </Grid>
+              </Col>
+            </Row>
             {/* Row 03 */}
-            <Grid container spacing={1}>
-              <Grid item lg={4} md={4} sm={12} align="left">
+            <Row gutter={[8, 8]}>
+              <Col xl={8} lg={8} sm={24} align="left">
                 <label>
                   <b>Charge Off</b>
                 </label>
@@ -354,8 +354,8 @@ const CompleteReports = () => {
                     Old Charge-Off
                   </Radio>
                 </Radio.Group>
-              </Grid>
-              <Grid item lg={3} md={3} sm={12}>
+              </Col>
+              <Col xl={6} lg={6} sm={24}>
                 <label>
                   <b>Business Segment</b>
                 </label>
@@ -368,8 +368,8 @@ const CompleteReports = () => {
                   label={null}
                   propertyName={"title"}
                 />
-              </Grid>
-              <Grid item lg={3} md={3} sm={12}>
+              </Col>
+              <Col xl={6} lg={6} sm={24}>
                 <label>
                   <b>Reason of Write Off</b>
                 </label>
@@ -382,8 +382,8 @@ const CompleteReports = () => {
                   change={fieldsHandler}
                   label={null}
                 />
-              </Grid>
-              <Grid item lg={2} md={2} sm={12}>
+              </Col>
+              <Col xl={4} lg={4} sm={24}>
                 <div 
                 // style={{ marginTop: "14%" }}
                 className={styles["marginTp"]} 
@@ -395,19 +395,22 @@ const CompleteReports = () => {
                   click={()=>setsubmitType(1)}
                   type="submit"
                 />
-              </Grid>
-              <Grid item 
-              // style={{ marginTop: "2%" }}
-              className={styles["margintop"]} 
-              lg={12} md={12} sm={12}>
+              </Col>
+              <Col
+                // style={{ marginTop: "2%" }}
+                className={styles["margintop"]}
+                xl={24}
+                lg={24}
+                sm={24}
+              >
                 <Table
                   rows={rows}
                   columns={columns}
                   scroll={{ x: "max-content" }}
                 />
-              </Grid>
-            </Grid>
-          </Grid>
+              </Col>
+            </Row>
+          </Row>
         </Paper>
       </>
     </form>

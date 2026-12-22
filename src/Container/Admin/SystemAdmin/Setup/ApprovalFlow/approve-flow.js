@@ -1,13 +1,11 @@
 import React, { useState,useEffect } from "react";
-import { Grid, Box } from "@material-ui/core";
 import { Typography, Space } from "antd";
-import AddIcon from "@material-ui/icons/Add";
-import Search from "@material-ui/icons/Search";
-import Edit from "@material-ui/icons/Edit";
-import Restore from "@material-ui/icons/Restore";
+import { PlusOutlined as AddIcon } from "@ant-design/icons";
+import { SearchOutlined as Search } from "@ant-design/icons";
+import { EditOutlined as Edit } from "@ant-design/icons";
+import { HistoryOutlined as Restore } from "@ant-design/icons";
 import styles from "../setup.module.css";
 import {
-  CheckBox,
   SelectBox,
   Button,
   Table,
@@ -25,6 +23,7 @@ import {
   GetApprovalFlowForEdit,
   UpdateApprovalFlowForEdit,
   DeleteApprovalFlowForEdit} from '../../../../../store/actions/setup-forms-actions'
+import { Row, Col } from "antd";
 const ApprovalFlow = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
@@ -357,8 +356,8 @@ const ApprovalFlow = () => {
   return (
     <>
       <Title level={3}>Approval Flow</Title>
-      <Grid container spacing={1}>
-        <Grid item lg={2} md={2} sm={12}>
+      <Row gutter={[8, 8]}>
+        <Col xl={4} lg={4} sm={24}>
           <TextField
             name={"ApprovalFlowName"}
             fullWidth
@@ -368,8 +367,8 @@ const ApprovalFlow = () => {
             change={handleChange}
             value={State.ApprovalFlowName}
           />
-        </Grid>
-        <Grid item lg={4} md={4} sm={12}>
+        </Col>
+        <Col xl={8} lg={8} sm={24}>
           <TextField
             fullWidth
             name={"ApprovalFlowDescription"}
@@ -379,8 +378,8 @@ const ApprovalFlow = () => {
             change={handleChange}
             value={State.ApprovalFlowDescription}
           />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
         <Button
           text="Search"
           icon={<Search />}
@@ -388,8 +387,8 @@ const ApprovalFlow = () => {
           size="small"
           click={()=>dispatch(SearchApprovalFlow(State.ApprovalFlowName,State.ApprovalFlowDescription))}
         />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
         <Button
           text="Reset"
           icon={<Restore />}
@@ -407,8 +406,8 @@ const ApprovalFlow = () => {
             dispatch(GetApprovalFlow())
           }}
         />
-        </Grid>
-        <Grid item lg={2} md={2} sm={12}>
+        </Col>
+        <Col xl={4} lg={4} sm={24}>
           <Button
             text="Add New"
             icon={<AddIcon />}
@@ -417,11 +416,11 @@ const ApprovalFlow = () => {
             disableBtn={true}
             click={add}
           />
-        </Grid>
-        <Grid className={styles["userTop"]} item lg={12} md={11} sm={12}>
+        </Col>
+        <Col className={styles["userTop"]} xl={24} lg={22} sm={24}>
           <Table rows={setupForms.ApprovalFlows} columns={columns} scroll={{ x: "max-content" }} />
-        </Grid>
-      </Grid>
+        </Col>
+      </Row>
       <Modal
         modalTitle={actions.addRole && <b>Add User</b>}
         closeModal={handleCancel}
@@ -432,7 +431,7 @@ const ApprovalFlow = () => {
         {/* this data will be pass to modal when Add Approval btn will be clicked */}
         {actions.add && (
           <>
-            <Box
+            <div
               // display="flex"
               // justifyContent="center"
               // style={{ padding: "40px" }}
@@ -441,14 +440,14 @@ const ApprovalFlow = () => {
               <Title level={3} align="center">
                 Are you sure you want to add Approval Flow
               </Title>
-            </Box>
+            </div>
             <GroupedButtons data={ApprovalFlowbuttonProps} />
           </>
         )}
         {/* this data will be pass to modal when delete icon btn in the table  will be clicked */}
         {actions.delete && (
           <>
-            <Box
+            <div
               // display="flex"
               // justifyContent="center"
               // style={{ padding: "40px" }}
@@ -458,13 +457,13 @@ const ApprovalFlow = () => {
               <Title level={3} align="center">
                 Are you sure you want to delete this?
               </Title>
-            </Box>
+            </div>
             <GroupedButtons data={addButtonProps} />
           </>
         )}
         {actions.delete1 && (
           <>
-            <Box
+            <div
               // display="flex"
               // justifyContent="center"
               // style={{ padding: "40px" }}
@@ -474,7 +473,7 @@ const ApprovalFlow = () => {
               <Title level={3} align="center">
                 Are you sure you want to delete this?
               </Title>
-            </Box>
+            </div>
             <GroupedButtons data={ApprovalFlowbuttonProps} />
           </>
         )}
@@ -482,14 +481,14 @@ const ApprovalFlow = () => {
         {/* this data will be pass to modal when add role icon btn in the table  will be clicked */}
         {actions.addRole && (
           <>
-            <Box
+            <div
               // display="flex"
               // justifyContent="center"
               // style={{ padding: "10px" }}
               className={styles["Boxdisplayyy"]}
             >
-              <Grid container spacing={2}>
-                <Grid item md={6} lg={6} sm={12}>
+              <Row gutter={[16, 16]}>
+                <Col lg={12} xl={12} sm={24}>
                 <b>Approval Flow Name</b>
                   <TextField
                     disable
@@ -516,8 +515,8 @@ const ApprovalFlow = () => {
                   option={priorityOptions} 
                   required/>
                   
-                </Grid>
-                <Grid item md={6} lg={6} sm={12}>
+                </Col>
+                <Col lg={12} xl={12} sm={24}>
                   <b>Description</b>
                   <TextField
                     rows={7}
@@ -526,25 +525,25 @@ const ApprovalFlow = () => {
                     fullWidth
                     value={approvalFlow.ApprovalFlowDescription}
                   />
-                </Grid>
-                <Grid item align="center" lg={12}md={12}sm={12} className={styles["selectPadding"]} >
+                </Col>
+                <Col align="center" xl={24} lg={24} sm={24} className={styles["selectPadding"]}>
                   <Button
                     text="Add User"
                     applyClass="btnDarkSolidMini"
                     size="small"
                     click={()=>AddUser()}
                   />
-                </Grid>
-                <Grid className={styles["userTop"]} item lg={12} md={12} sm={12}>
+                </Col>
+                <Col className={styles["userTop"]} xl={24} lg={24} sm={24}>
                   <Table
                     rows={existingUserList}
                     columns={columnsForModal}
                     pagination={false}
                     scroll={{ x: "max-content" }}
                   />
-                </Grid>
-              </Grid>
-            </Box>
+                </Col>
+              </Row>
+            </div>
             <div className={styles["BoxTop"]} />
           </>
         )}
@@ -558,7 +557,7 @@ const ApprovalFlow = () => {
             width={700}
           >
             <>
-              <Box
+              <div
                 // display="flex"
                 // justifyContent="center"
                 // style={{ padding: "40px" }}
@@ -568,7 +567,7 @@ const ApprovalFlow = () => {
                 <Title level={3} align="center">
                   Are you sure you want to delete this?
                 </Title>
-              </Box>
+              </div>
               <GroupedButtons data={ApprovalFlowForEditButtonProps} />
             </>
           </Modal>

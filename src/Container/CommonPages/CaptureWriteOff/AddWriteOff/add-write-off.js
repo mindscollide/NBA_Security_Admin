@@ -1,9 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Grid, Box } from "@material-ui/core";
-import AddIcon from "@material-ui/icons/Add";
+import { PlusOutlined as AddIcon } from "@ant-design/icons";
 import { Typography, Radio } from "antd";
 import styles from "../writeoff.module.css";
-import moment from "moment"
 import {
   Paper,
   InputWithBtn,
@@ -44,6 +42,7 @@ import {
   NumberFormater,
   CommaFormter
 } from "../../../../Common/Functions/date-formatter";
+import { Row, Col } from "antd";
 const AddWriteOff = () => {
   const { Title } = Typography;
   const dispatch = useDispatch();
@@ -841,8 +840,8 @@ const AddWriteOff = () => {
       <form onSubmit={(e) => goToSaveHandler(e)}>
         <Title level={2}>Capture Write Off</Title>
         <Paper padding="1">
-          <Grid container spacing={2}>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+          <Row gutter={[16, 16]}>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <div onClick={() => {
                   dispatch(ResetState());
                   setMisysError(false);
@@ -865,9 +864,9 @@ const AddWriteOff = () => {
                 click={misysSearchHandler}
               />
               </div>
-            </Grid>
+            </Col>
 
-            <Grid item lg={2} md={2} sm={12} xs={12}>
+            <Col xl={4} lg={4} sm={24} xs={24}>
               <TextField
                 name=""
                 size="small"
@@ -877,9 +876,9 @@ const AddWriteOff = () => {
                 label={"WOF Code"}
                 fullWidth
               />
-            </Grid>
+            </Col>
 
-            <Grid item lg={2} md={2} sm={12} xs={12}>
+            <Col xl={4} lg={4} sm={24} xs={24}>
               <TextField
                 change={misysSectionHandler}
                 value={misysSection.NPLCode}
@@ -889,8 +888,8 @@ const AddWriteOff = () => {
                 textLength={7}
                 name="NPLCode"
               />
-            </Grid>
-            <Grid item lg={5} md={5} sm={12} xs={12}>
+            </Col>
+            <Col xl={10} lg={10} sm={24} xs={24}>
               <TextField
                 value={misysSection.BorrowerName}
                 change={misysSectionHandler}
@@ -901,8 +900,8 @@ const AddWriteOff = () => {
                 required
                 name="BorrowerName"
               />
-            </Grid>
-            <Grid item lg={6} md={6} sm={12} xs={12}>
+            </Col>
+            <Col xl={12} lg={12} sm={24} xs={24}>
               <TextField
                 value={misysSection.AddressOfBorrower}
                 change={misysSectionHandler}
@@ -913,8 +912,8 @@ const AddWriteOff = () => {
                 textLength={300}
                 required
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <TextField
                 value={misysSection.NTNNumber}
                 change={NTNnumberHandler}
@@ -925,8 +924,8 @@ const AddWriteOff = () => {
                 textLength={8}
               // minLength={8}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <SelectBox
                 change={misysSectionHandler}
                 name="ManagementUnitID"
@@ -936,13 +935,13 @@ const AddWriteOff = () => {
                 value={misysSection.ManagementUnitID}
                 required
               />
-            </Grid>
-            <Grid item lg={5} md={5} sm={12} xs={12}>
+            </Col>
+            <Col xl={10} lg={10} sm={24} xs={24}>
               <b className={styles["sundryfont"]}>
                 Sundry Analysis
               </b>
               <div className={styles["mysisTop"]} />
-              <Box display="flex">
+              <div style={{ display: "flex" }}>
                 <TextField
                   value={misysSection.SCode}
                   change={misysSectionHandler}
@@ -963,9 +962,9 @@ const AddWriteOff = () => {
                   width="80%"
                   name="SDescription"
                 />
-              </Box>
-            </Grid>
-            <Grid item lg={4} md={4} sm={12} xs={12}>
+              </div>
+            </Col>
+            <Col xl={8} lg={8} sm={24} xs={24}>
               <div className={styles["borowerTop"]} />
               <SelectBox
                 change={misysSectionHandler}
@@ -976,8 +975,8 @@ const AddWriteOff = () => {
                 required
                 value={misysSection.BorrowerTypeID}
               />
-            </Grid>
-            <Grid item lg={2} md={2} sm={12} xs={12}>
+            </Col>
+            <Col xl={4} lg={4} sm={24} xs={24}>
               <div className={styles["borowerTop"]} />
               <TextField
                 label={"IParty ID"}
@@ -988,13 +987,13 @@ const AddWriteOff = () => {
                 value={misysSection.iParty}
                 fullWidth
               />
-            </Grid>
-          </Grid>
+            </Col>
+          </Row>
         </Paper>
         <div className={styles["accTop"]} />
         <Paper padding="1">
-          <Grid container spacing={2}>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+          <Row gutter={[16, 16]}>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <SelectBox
                 option={accountNumbersFromStore && accountNumbersFromStore}
                 change={AcountSelection}
@@ -1003,8 +1002,8 @@ const AddWriteOff = () => {
                 required={true}
                 name="AccountNumber"
               />
-            </Grid>
-            <Grid item lg={2} md={2} sm={12} xs={12}>
+            </Col>
+            <Col xl={4} lg={4} sm={24} xs={24}>
               <TextField
                 change={CodeHandler}
                 value={AccountDetails.BranchCode}
@@ -1016,8 +1015,8 @@ const AddWriteOff = () => {
                 required
                 name="BranchCode"
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <TextField
                 change={AccountDetailsHandler}
                 value={AccountDetails.BranchName}
@@ -1028,8 +1027,8 @@ const AddWriteOff = () => {
                 textLength={300}
                 required
               />
-            </Grid>
-            <Grid item lg={2} md={2} sm={12} xs={12}>
+            </Col>
+            <Col xl={4} lg={4} sm={24} xs={24}>
               <TextField
                 change={CodeHandler}
                 name="RegionCode"
@@ -1041,8 +1040,8 @@ const AddWriteOff = () => {
                 minLength={2}
                 required
               />
-            </Grid>
-            <Grid item lg={2} md={2} sm={12} xs={12}>
+            </Col>
+            <Col xl={4} lg={4} sm={24} xs={24}>
               <TextField
                 change={AccountDetailsHandler}
                 name="RegionName"
@@ -1053,8 +1052,8 @@ const AddWriteOff = () => {
                 textLength={40}
                 required
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <div className={styles["txttop"]} />
               <TextField
                 change={AccountDetailsHandler}
@@ -1067,8 +1066,8 @@ const AddWriteOff = () => {
                 required
                 value={AccountDetails.FacCode}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <div className={styles["txttop"]} />
               <TextField
                 change={AccountDetailsHandler}
@@ -1080,8 +1079,8 @@ const AddWriteOff = () => {
                 required
                 value={AccountDetails.FacName}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <div className={styles["txttop"]} />
               <DatePicker
                 change={AccountDetailsHandler}
@@ -1096,8 +1095,8 @@ const AddWriteOff = () => {
                 }
                 placeholder={"Sanction/Last Renewal Date"}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <FormattedInputs
                 change={calculatorBoxhandler}
                 name="LRAmount"
@@ -1107,8 +1106,8 @@ const AddWriteOff = () => {
                 numLength={15}
                 value={AccountDetails.LRAmount}
               />
-            </Grid>
-          </Grid>
+            </Col>
+          </Row>
           <div className={styles["txttop"]} />
           <FancyBox
             state={AccountDetails}
@@ -1120,15 +1119,14 @@ const AddWriteOff = () => {
             setallinput={setallinput}
             allinput={allinput}
           />
-          <Grid
-            container
-            spacing={2}
+          <Row
+            gutter={[16, 16]}
             // style={{ backgroundColor: "#e7f5f4", padding: "1%" }}
             className={styles["consolidate"]}
           >
-            <Grid item lg={12} md={12} sm={12} xs={12} align="center">
+            <Col xl={24} lg={24} sm={24} xs={24} align="center">
               <Title level={4}>Consolidated</Title>
-            </Grid>
+            </Col>
             <ConsolidateBox
               state={consolidateCalculatorBox}
               FRATotal={consolidateCalculatorBox.FRATotal}
@@ -1136,7 +1134,7 @@ const AddWriteOff = () => {
               APBSTotal={consolidateCalculatorBox.APBSTotal}
               disable={true}
             />
-            <Grid item lg={12} md={12} sm={12} xs={12} align="center">
+            <Col xl={24} lg={24} sm={24} xs={24} align="center">
               <Button
                 text={ButtonText}
                 icon={<AddIcon />}
@@ -1144,14 +1142,14 @@ const AddWriteOff = () => {
                 size="large"
                 click={AddRecordHandler}
               />
-            </Grid>
-          </Grid>
+            </Col>
+          </Row>
         </Paper>
         <div className={styles["accTop"]} />
         <Paper padding="1">
           <Title level={4}>Additional Detail</Title>
-          <Grid container spacing={1}>
-            <Grid item lg={3} md={3} sm={12}>
+          <Row gutter={[8, 8]}>
+            <Col xl={6} lg={6} sm={24}>
               <SelectBox
                 label="Classification of Advances"
                 option={setupForms.ClassificationOfAdvances}
@@ -1161,8 +1159,8 @@ const AddWriteOff = () => {
                 required
                 value={additionalDetailsSection.AdvanceClassificationID}
               />
-            </Grid>
-            <Grid item lg={4} md={4} sm={12}>
+            </Col>
+            <Col xl={8} lg={8} sm={24}>
               <label>
                 {" "}
                 <b>Charge Off</b>{" "}
@@ -1181,8 +1179,8 @@ const AddWriteOff = () => {
                   Old Charge-Off
                 </Radio>
               </Radio.Group>
-            </Grid>
-            <Grid item lg={2} md={2} sm={12}>
+            </Col>
+            <Col xl={4} lg={4} sm={24}>
               <TextField
                 fullWidth
                 label="Approval Number"
@@ -1192,8 +1190,8 @@ const AddWriteOff = () => {
                 change={addDetailsSectionHandler}
                 value={additionalDetailsSection.ApprovalNumber}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24}>
               <DatePicker
                 size="large"
                 width="100%"
@@ -1207,8 +1205,8 @@ const AddWriteOff = () => {
                     : null
                 }
               />
-            </Grid>
-            <Grid item lg={5} md={5} sm={12}>
+            </Col>
+            <Col xl={10} lg={10} sm={24}>
               <DatePicker
                 size="large"
                 width="100%"
@@ -1222,8 +1220,8 @@ const AddWriteOff = () => {
                     : null
                 }
               />
-            </Grid>
-            <Grid item lg={4} md={4} sm={12}>
+            </Col>
+            <Col xl={8} lg={8} sm={24}>
               <SelectBox
                 label="Reason of Write off"
                 option={setupForms.WOFReasons}
@@ -1233,8 +1231,8 @@ const AddWriteOff = () => {
                 change={addDetailsSectionHandler}
                 value={additionalDetailsSection.WriteOffReason}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} align="left">
+            </Col>
+            <Col xl={6} lg={6} sm={24} align="left">
               <label>
                 {" "}
                 <b>
@@ -1255,14 +1253,14 @@ const AddWriteOff = () => {
                   Book Cleaning
                 </Radio>
               </Radio.Group>
-            </Grid>
-          </Grid>
+            </Col>
+          </Row>
         </Paper>
         <div className={styles["accTop"]} />
         <Paper padding="1">
           <Title level={4}>Collateral</Title>
-          <Grid container spacing={2}>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+          <Row gutter={[16, 16]}>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <div className={styles["accTop"]} />
               <SelectBox
                 required
@@ -1273,8 +1271,8 @@ const AddWriteOff = () => {
                 value={collateralSection.NatureOfSecurity}
                 change={collateralSectionHandler}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <div className={styles["accTop"]} />
               <SelectBox
                 required
@@ -1285,8 +1283,8 @@ const AddWriteOff = () => {
                 value={collateralSection.NatureOfCharge}
                 change={collateralSectionHandler}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <FormattedInputs
                 fullWidth
                 label="FS Value of Security"
@@ -1297,8 +1295,8 @@ const AddWriteOff = () => {
                 value={collateralSection.FSValue}
                 change={ColleteralNumberField}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <div className={styles["accTop"]} />
               <DatePicker
                 size="large"
@@ -1313,8 +1311,8 @@ const AddWriteOff = () => {
                 DateRange
                 change={collateralSectionHandler}
               />
-            </Grid>
-            <Grid item lg={12} md={12} sm={12} xs={12}>
+            </Col>
+            <Col xl={24} lg={24} sm={24} xs={24}>
               <FormattedInputs
                 fullWidth
                 label="Sale of Security"
@@ -1325,8 +1323,8 @@ const AddWriteOff = () => {
                 value={collateralSection.SaleOfSecurity}
                 change={ColleteralNumberField}
               />
-            </Grid>
-            <Grid item lg={12} md={12} sm={12} xs={12}>
+            </Col>
+            <Col xl={24} lg={24} sm={24} xs={24}>
               <TextField
                 fullWidth
                 label="Details of Securities held by the bank at the time of approving write off case"
@@ -1335,8 +1333,8 @@ const AddWriteOff = () => {
                 value={collateralSection.DetailsOfSecurity}
                 change={collateralSectionHandler}
               />
-            </Grid>
-            <Grid item lg={6} md={6} sm={12} xs={12}>
+            </Col>
+            <Col xl={12} lg={12} sm={24} xs={24}>
               <TextField
                 fullWidth
                 label="Change in Securities held by the bank during the loan period"
@@ -1345,8 +1343,8 @@ const AddWriteOff = () => {
                 value={collateralSection.ChangeInSecurity}
                 change={collateralSectionHandler}
               />
-            </Grid>
-            <Grid item lg={6} md={6} sm={12} xs={12}>
+            </Col>
+            <Col xl={12} lg={12} sm={24} xs={24}>
               <TextField
                 fullWidth
                 label="Details security by the bank at approving W-off"
@@ -1355,8 +1353,8 @@ const AddWriteOff = () => {
                 value={collateralSection.SecuritybyBankAtWriteOff}
                 change={collateralSectionHandler}
               />
-            </Grid>
-            <Grid item lg={6} md={6} sm={12} xs={12}>
+            </Col>
+            <Col xl={12} lg={12} sm={24} xs={24}>
               <div className={styles["accTop"]} />
               <label>
                 <b>
@@ -1373,8 +1371,8 @@ const AddWriteOff = () => {
                 <Radio value={1}>Yes</Radio>
                 <Radio value={2}>No</Radio>
               </Radio.Group>
-            </Grid>
-            <Grid item lg={6} md={6} sm={12} xs={12}>
+            </Col>
+            <Col xl={12} lg={12} sm={24} xs={24}>
               <div className={styles["accTop"]} />
               <label>
                 <b>
@@ -1391,8 +1389,8 @@ const AddWriteOff = () => {
                 <Radio value={1}>Yes</Radio>
                 <Radio value={2}>No</Radio>
               </Radio.Group>
-            </Grid>
-            <Grid item lg={6} md={6} sm={12} xs={12}>
+            </Col>
+            <Col xl={12} lg={12} sm={24} xs={24}>
               <div className={styles["accTop"]} />
               <label>
                 {" "}
@@ -1411,8 +1409,8 @@ const AddWriteOff = () => {
                   No
                 </Radio>
               </Radio.Group>
-            </Grid>
-            <Grid item lg={6} md={6} sm={12} xs={12}>
+            </Col>
+            <Col xl={12} lg={12} sm={24} xs={24}>
               <div className={styles["accTop"]} />
               <label>
                 <b>
@@ -1433,14 +1431,14 @@ const AddWriteOff = () => {
                   No
                 </Radio>
               </Radio.Group>
-            </Grid>
-          </Grid>
+            </Col>
+          </Row>
         </Paper>
         <div style={{ marginTop: "20px" }} />
         <Paper padding="1">
           <Title level={4}>Recovery After Write-off</Title>
-          <Grid container spacing={1}>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+          <Row gutter={[8, 8]}>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <b style={{ fontSize: "0.7rem" }}>{"Date of Recovery"}</b>
               <DatePicker
                 change={recoveryWriteOffSectionHandler}
@@ -1455,8 +1453,8 @@ const AddWriteOff = () => {
                 }
                 placeholder={"Date of Recovery"}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <FormattedInputs
                 fullWidth
                 label="Principal"
@@ -1466,8 +1464,8 @@ const AddWriteOff = () => {
                 value={recoveryWriteOffSection.Principal}
                 change={recoveryNumberField}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <FormattedInputs
                 fullWidth
                 label="Nominated (Debited Mark-up)"
@@ -1477,8 +1475,8 @@ const AddWriteOff = () => {
                 value={recoveryWriteOffSection.Nominated}
                 change={recoveryNumberField}
               />
-            </Grid>
-            <Grid item lg={3} md={3} sm={12} xs={12}>
+            </Col>
+            <Col xl={6} lg={6} sm={24} xs={24}>
               <FormattedInputs
                 fullWidth
                 label="Non-Accrual (Un-Debited Mark-up)"
@@ -1488,10 +1486,10 @@ const AddWriteOff = () => {
                 value={recoveryWriteOffSection.Nonaccural}
                 change={recoveryNumberField}
               />
-            </Grid>
+            </Col>
             <div style={{ marginTop: "10px" }} />
-            <Grid container spacing={1}>
-              <Grid item lg={5} md={5} sm={12} xs={12}>
+            <Row gutter={[8, 8]}>
+              <Col xl={10} lg={10} sm={24} xs={24}>
                 <FormattedInputs
                   fullWidth
                   label="Other Charges"
@@ -1501,8 +1499,8 @@ const AddWriteOff = () => {
                   value={recoveryWriteOffSection.OtherCharges}
                   change={recoveryNumberField}
                 />
-              </Grid>
-              <Grid item lg={5} md={5} sm={12} xs={12}>
+              </Col>
+              <Col xl={10} lg={10} sm={24} xs={24}>
                 <FormattedInputs
                   fullWidth
                   label="Penal Interest"
@@ -1512,8 +1510,8 @@ const AddWriteOff = () => {
                   value={recoveryWriteOffSection.PenalInterest}
                   change={recoveryNumberField}
                 />
-              </Grid>
-              <Grid item lg={2} md={2} sm={12} xs={12}>
+              </Col>
+              <Col xl={4} lg={4} sm={24} xs={24}>
                 <FormattedInputs
                   disable
                   fullWidth
@@ -1524,21 +1522,21 @@ const AddWriteOff = () => {
                   value={recoveryWriteOffSection.Total}
                   change={recoveryNumberField}
                 />
-              </Grid>
-            </Grid>
-          </Grid>
+              </Col>
+            </Row>
+          </Row>
         </Paper>
         <div style={{ marginTop: "20px" }} />
-        <Grid container spacing={2}>
-          <Grid item lg={12} md={12} sm={12} xs={12} align="center">
+        <Row gutter={[16, 16]}>
+          <Col xl={24} lg={24} sm={24} xs={24} align="center">
             <Button
               type="submit"
               applyClass="btnBorderStyledBeach"
               text="Next"
               endIcon={<i className="icon-arrow-right icon-size-one"></i>}
             />
-          </Grid>
-        </Grid>
+          </Col>
+        </Row>
       </form>
       <Notification setOpen={setOpen} open={open.open} message={open.message} />
       <Notification

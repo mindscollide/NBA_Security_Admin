@@ -1,5 +1,4 @@
 import React from "react";
-import { Box } from "@material-ui/core";
 import { Space } from "antd";
 import Button from "../Button/button";
 import styles from "./grouped.module.css";
@@ -7,7 +6,7 @@ import styles from "./grouped.module.css";
 const GroupedButtons = ({ data }) => {
   return (
     <>
-      <Box
+      <div
         className={styles["groupedBtn"]}
         // display="flex"
         // alignItems="center"
@@ -34,7 +33,7 @@ const GroupedButtons = ({ data }) => {
             disableBtn={data.secondaryButton.disable}
           />
         </Space>
-      </Box>
+      </div>
     </>
   );
 };

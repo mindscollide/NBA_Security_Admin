@@ -1,4 +1,7 @@
-@import "~antd/dist/antd.less";
+// antd v6 is CSS-in-JS: no antd.less import. Theme tokens live in
+// src/theme.js (ConfigProvider) and base styles come from antd/dist/reset.css
+// (src/index.js). antd wraps its own selectors in :where(), so plain
+// selectors here now beat antd's at equal specificity.
 // @import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&display=swap");
 // all global styles are witten here
@@ -44,7 +47,8 @@
 .ant-scrolling-effect {
   width: 100% !important;
 }
-.ant-select-selector {
+// antd v6 has no .ant-select-selector: the .ant-select root is the box.
+.ant-select {
   background-color: #5d6a6a !important;
 }
 
@@ -69,26 +73,15 @@
 .ant-menu-item-only-child:hover {
   color: #fff !important;
 }
-.ant-select-arrow {
-  display: inline-block;
-  color: inherit;
+// antd v6: the suffix icon (was .ant-select-arrow) sits in the select's own
+// flex row, so v4's absolute positioning is no longer needed.
+.ant-select-suffix {
+  display: inline-flex;
+  align-items: center;
   font-style: normal;
   line-height: 0;
   text-transform: none;
-  vertical-align: -0.125em;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  position: absolute;
-  top: 50%;
-  right: 25px;
-  height: 12px;
-  margin-top: -15px;
-  color: rgba(0, 0, 0, 0.25);
   font-size: 12px;
-  line-height: 1;
-  text-align: center;
-  pointer-events: none;
 
 }
 .ant-layout-sider.ant-layout-sider-dark {
@@ -103,4 +96,53 @@
   pointer-events: none !important;
   filter: grayscale(100%) !important;
     opacity: 0.5 !important;
+}
+// MUI v4 <Grid container spacing={n}> padded every item by n*4px on all four
+// sides and pulled the container back by the same amount. antd Rows get the
+// horizontal half from their gutter; these classes add the vertical half, so
+// converted grids keep MUI's exact vertical spacing (antd's row-gap differs).
+.mui-spacing-1 {
+  margin-top: -4px;
+  margin-bottom: -4px;
+}
+.mui-spacing-1 > .ant-col {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.mui-spacing-2 {
+  margin-top: -8px;
+  margin-bottom: -8px;
+}
+.mui-spacing-2 > .ant-col {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.mui-spacing-3 {
+  margin-top: -12px;
+  margin-bottom: -12px;
+}
+.mui-spacing-3 > .ant-col {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.mui-spacing-4 {
+  margin-top: -16px;
+  margin-bottom: -16px;
+}
+.mui-spacing-4 > .ant-col {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.mui-spacing-5 {
+  margin-top: -20px;
+  margin-bottom: -20px;
+}
+.mui-spacing-5 > .ant-col {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+// antd v4 spaced inline menu items 8px apart (v6: 4px)
+.ant-menu-inline .ant-menu-item:not(:last-child) {
+  margin-bottom: 8px;
 }

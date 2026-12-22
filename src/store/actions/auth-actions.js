@@ -1,4 +1,5 @@
 import * as actions from "../action_types";
+import { flushSync } from "react-dom";
 import axios from "axios";
 import { authenticationApi } from "../../Common/Api/apis-end-points";
 import {
@@ -47,7 +48,7 @@ const refrshtokenSuccess = (response, message) => {
     message: message,
   };
 };
-const signIn = (UserData, history) => {
+const signIn = (UserData, navigate) => {
   var min = 10000;
   var max = 90000;
   var id = min + Math.random() * (max - min);
@@ -81,7 +82,13 @@ const signIn = (UserData, history) => {
             );
             dispatch(newRequestListCount(response.data.responseResult.userID));
             console.log("LOGIN ISSUE", response);
-            history.push("/NBASecurityAdmin/Admin/AddEditUsers");
+            // Under React 17 the dashboard (and the Header's open-tab check)
+            // mounted synchronously inside history.push, before the session
+            // flag below is set. flushSync keeps that order on React 19;
+            // otherwise the Header would see an "active session" and log out.
+            flushSync(() => {
+              navigate("/NBASecurityAdmin/Admin/AddEditUsers");
+            });
             window.localStorage.isMySessionActive = "true";
           } else {
             console.log("LOGIN ISSUE");
@@ -108,7 +115,7 @@ const signIn = (UserData, history) => {
   };
 };
 const refreshToken = (props) => {
-  let history = Helper.history;
+  let navigate = Helper.navigate;
   let Token = JSON.parse(localStorage.getItem("token"));
   let RefreshToken = JSON.parse(localStorage.getItem("refreshToken"));
   let Data = {
@@ -147,7 +154,7 @@ const refreshToken = (props) => {
           let message = "Your Session has expired";
           // history.push("/");
           console.log("logout");
-          dispatch(signOut(history, message));
+          dispatch(signOut(navigate, message));
         }
       })
       .catch((response) => {
@@ -155,9 +162,10 @@ const refreshToken = (props) => {
       });
   };
 };
-const signOut = (history, message) => {
+// navigate is react-router's useNavigate() function (was history under v5)
+const signOut = (navigate, message) => {
   localStorage.clear();
-  history.push("/");
+  navigate("/");
   if (message !== "") {
     return {
       type: actions.SIGN_OUT,

@@ -1,18 +1,12 @@
 import React, { useEffect } from "react";
-import { Layout, Typography, Tooltip } from "antd";
-import Badge from "@material-ui/core/Badge";
-import NotificationsNoneIcon from "@material-ui/icons/NotificationsNone";
+import { Layout, Typography, Tooltip, Badge } from "antd";
+import { BellOutlined } from "@ant-design/icons";
 import UserImage from "../../../assets/images/user.png";
 import Logo from "../../../assets/images/logo.png";
-import Menu from "@material-ui/core/Menu";
-import MenuItem from "@material-ui/core/MenuItem";
-import ListItemIcon from "@material-ui/core/ListItemIcon";
 import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "../../../store/actions/auth-actions";
-import IconButton from "@material-ui/core/IconButton";
-import { getApprovalCount } from "../../../store/actions/wof-approvals-actions";
 import "./header.css";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 import Helper from "../../../Common/Functions/history_logout";
 import { disableGoBack } from "../../../store/actions/ui-actions";
 import {
@@ -22,36 +16,27 @@ import {
 import { makeTabAvtive } from "../../../store/actions/ui-actions";
 
 const Header = ({ Notification, title, UserDetails }) => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const state = useSelector((state) => state);
   const dispatch = useDispatch();
   const { wofApprovals, requestReducer, ui } = state;
   const { Title } = Typography;
   const { Header } = Layout;
-  const [anchorEl, setAnchorEl] = React.useState(null);
   const Details = JSON.parse(localStorage.getItem("UserDetails"));
   const role = parseInt(JSON.parse(localStorage.getItem("role")));
-  const open = Boolean(anchorEl);
   const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-    history.push("CreateEditRoles");
+    navigate("/NBASecurityAdmin/Admin/CreateEditRoles");
     localStorage.setItem("parent", "sub1");
     localStorage.setItem("child", "2");
     dispatch(makeTabAvtive());
     dispatch(newRequestList(Details.userID));
   };
-  Helper.history = history;
+  Helper.navigate = navigate;
   useEffect(() => {
-    Helper.history = history;
+    Helper.navigate = navigate;
   }, []);
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-  useEffect(() => {
-    if (Details.userID === 2) {
-      dispatch(getApprovalCount(Details.userID));
-    }
-  }, []);
+  // The WOF getApprovalCount call that was here (FindApprovalCount, not on the
+  // NBA backend) is removed, as in NBA_MAIN.
 
   useEffect(() => {
     // define increment counter part
@@ -79,7 +64,7 @@ const Header = ({ Notification, title, UserDetails }) => {
       if (value == "true" && value != undefined) {
         console.log("ali12345", value == "true", 3);
         if (newTabCount2 - 1 == 0) {
-          dispatch(signOut(history));
+          dispatch(signOut(navigate));
           window.localStorage.isMySessionActive = "false";
         } else {
           window.localStorage.isMySessionActive = "false";
@@ -143,39 +128,23 @@ const Header = ({ Notification, title, UserDetails }) => {
         {Notification !== null && Notification === true ? (
           <Tooltip placement="bottom" title="Notification">
             <div className="notify">
-              <IconButton onClick={handleClick}>
-                <Badge
-                  badgeContent={requestReducer.userRequestCount}
-                  color="secondary"
-                  overlap="circular"
-                >
-                  <NotificationsNoneIcon
-                    fontSize="large"
-                    className="noti-icon"
-                  />
-                </Badge>
-              </IconButton>
-              {/* <Menu
-                anchorEl={anchorEl}
-                open={open}
-                onClose={handleClose}
-                onClick={handleClose}
-                style={{ top: "45px", left: "35px" }}
+              <button
+                type="button"
+                className="notify-button"
+                onClick={handleClick}
               >
-                <MenuItem>
-                  <ListItemIcon onClick={() => {}}>
-                    <i className="icon-chevron-right color-black icon-s mr-2"></i>
-                    {requestReducer.userRequestCount} New User Requests
-                  </ListItemIcon>
-                </MenuItem>
-              </Menu> */}
+                {/* MUI Badge color="secondary" was #f50057 */}
+                <Badge count={requestReducer.userRequestCount} color="#f50057">
+                  <BellOutlined className="noti-icon" />
+                </Badge>
+              </button>
             </div>
           </Tooltip>
         ) : null}
         {/* its logout button */}
         <Tooltip placement="bottom" title="Logout">
           <div className="logout-icon-section">
-            <div onClick={() => dispatch(signOut(history))}>
+            <div onClick={() => dispatch(signOut(navigate))}>
               <div className="logout-icon">
                 <i className="icon-login icon-size-one "></i>
               </div>

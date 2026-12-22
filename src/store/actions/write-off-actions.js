@@ -27,7 +27,7 @@ const addWriteOffFail = (response) => {
     reponse: response,
   };
 };
-const addWriteOff = (object, history, setwofcode, setOpen) => {
+const addWriteOff = (object, navigate, setwofcode, setOpen) => {
   let token = JSON.parse(localStorage.getItem("token"));
   return (dispatch) => {
     dispatch(addWriteOffInit());
@@ -47,14 +47,14 @@ const addWriteOff = (object, history, setwofcode, setOpen) => {
       .then(async (response) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
-          dispatch(addWriteOff(object, history, setwofcode, setOpen));
+          dispatch(addWriteOff(object, navigate, setwofcode, setOpen));
         } else if (response.data.responseCode === 200) {
           console.log(response.data);
           if (response.data.responseResult.isExecuted === true) {
             console.log(response.data.responseResult);
             dispatch(addWriteOffSuccess(response.data.responseResult));
 
-            history.replace("/Wof/DataEntryUser/ListWriteOff");
+            navigate("/Wof/DataEntryUser/ListWriteOff", { replace: true });
             localStorage.setItem("parent", "sub1");
             localStorage.setItem("child", "1");
             window.location.reload();
@@ -90,7 +90,7 @@ const EditOffWriteOffFail = (message) => {
     message: message,
   };
 };
-const EditWriteOff = (object, history, setOpen) => {
+const EditWriteOff = (object, navigate, setOpen) => {
   let token = JSON.parse(localStorage.getItem("token"));
   return (dispatch) => {
     dispatch(EditWriteOffInit());
@@ -110,13 +110,13 @@ const EditWriteOff = (object, history, setOpen) => {
       .then(async (response) => {
         if (response.data.responseCode === 417) {
           await dispatch(refreshToken());
-          dispatch(EditWriteOff(object, history, setOpen));
+          dispatch(EditWriteOff(object, navigate, setOpen));
         } else if (response.data.responseCode === 200) {
           console.log(response);
           if (response.data.responseResult.isExecuted === true) {
             console.log(response);
             dispatch(EditOffWriteOffSuccess(response.data.responseResult));
-            history.replace("/Wof/DataEntryUser/ListWriteOff");
+            navigate("/Wof/DataEntryUser/ListWriteOff", { replace: true });
             localStorage.setItem("parent", "sub1");
             localStorage.setItem("child", "1");
             window.location.reload();

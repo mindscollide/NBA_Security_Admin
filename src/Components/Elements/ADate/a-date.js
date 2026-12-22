@@ -1,6 +1,5 @@
 import React from "react";
 import { DatePicker, Space, Typography } from "antd";
-import { Box } from "@material-ui/core";
 
 const ADate = ({ label, width, size, placeholder }) => {
   const { Text } = Typography;
@@ -10,7 +9,7 @@ const ADate = ({ label, width, size, placeholder }) => {
   }
 
   return (
-    <Box display="flex" alignItems="center">
+    <div style={{ display: "flex", alignItems: "center" }}>
       <Space size={12}>
         <Text>{label}</Text>
         <DatePicker
@@ -21,7 +20,7 @@ const ADate = ({ label, width, size, placeholder }) => {
           width={width}
         />
       </Space>
-    </Box>
+    </div>
   );
 };
 
